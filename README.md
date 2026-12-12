@@ -67,7 +67,16 @@ cd gridworld-rl
 pip install -r requirements.txt
 ```
 
-Run instructions will be added once the code is ready.
+Run the app from the repository root with `python main.py`. Train the
+REINFORCE policies and write progress logs for seeds 0–4 with:
+
+```bash
+python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
+```
+
+The trained policy tables are saved in `policies/reinforce/`; training logs
+are saved in `training_logs/reinforce/`. Install dependencies with
+`pip install -r requirements.txt` first.
 
 ## Team
 

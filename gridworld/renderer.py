@@ -352,18 +352,39 @@ class LabApp:
             if not points:
                 label(self.surface, "Waiting for a training log", (x+14, 228), 19, MUTED)
                 continue
-            x_min, x_max = min(p[0] for p in points), max(p[0] for p in points)
-            low, high = min(p[1] for p in points), max(p[1] for p in points)
-            last = points[-1]
-            label(self.surface, last[3].replace("_", " ").capitalize(), (x+14, 220), 17, MUTED)
-            label(self.surface, f"{last[1]:.3g} at iteration {last[0]}  |  {last[2]:.1f}s",
-                  (x+14, 547), 17)
-            xy = [(x+42 + round(270*(i-x_min)/max(1, x_max-x_min)),
-                   509-round(240*(m-low)/(high-low or 1))) for i, m, _, _ in points]
+            metric_name = "episode_return" if method == "reinforce" else points[-1][3]
+            selected = [point for point in points if point[3] == metric_name]
+            if not selected:
+                label(self.surface, "Waiting for a training log", (x+14, 228), 19, MUTED)
+                continue
+            window = 20
+            plotted = []
+            for i, point in enumerate(selected):
+                recent = selected[max(0, i-window+1):i+1]
+                plotted.append((point[0], sum(p[1] for p in recent)/len(recent), point[2]))
+            x_min, x_max = plotted[0][0], plotted[-1][0]
+            low, high = min(p[1] for p in plotted), max(p[1] for p in plotted)
+            last = plotted[-1]
+            label(self.surface, f"{metric_name.replace('_', ' ').capitalize()} (20-episode average)",
+                  (x+14, 220), 16, MUTED)
+            xy = [(x+42 + round(270*(episode-x_min)/max(1, x_max-x_min)),
+                   509-round(240*(value-low)/(high-low or 1)))
+                  for episode, value, _ in plotted]
             pg.draw.rect(self.surface, LINE, (x+42, 269, 270, 240), 1)
             if len(xy) > 1:
                 pg.draw.lines(self.surface, CYAN, False, xy, 2)
             pg.draw.circle(self.surface, GOLD, xy[-1], 4)
+            if method == "reinforce":
+                successes = [p[1] for p in points if p[3] == "success"][-window:]
+                cores = [p[1] for p in points if p[3] == "cores_collected"][-window:]
+                success_rate = sum(successes)/len(successes) if successes else 0.0
+                core_average = sum(cores)/len(cores) if cores else 0.0
+                label(self.surface, f"Score {last[1]:.1f} | Cores {core_average:.1f}/3 | Win {success_rate:.0%}",
+                      (x+14, 547), 14)
+            else:
+                label(self.surface, f"{last[1]:.3g} at episode {last[0]}", (x+14, 547), 16)
+            label(self.surface, f"Seed {self.seed}  |  Episode {last[0]}  |  {last[2]:.1f}s",
+                  (x+14, 578), 15, MUTED)
 
     def run(self, frame_limit=None):
         self.preview = Gridworld()

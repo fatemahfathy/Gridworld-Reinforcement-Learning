@@ -41,13 +41,21 @@ your frozen greedy actions as an integer vector indexed by state ID.
 
 ## REINFORCE
 
-Place training under `agents/reinforce`. Collect sampled actions, rewards
-and log probabilities. An episode ends at either flag. For plain Monte
-Carlo REINFORCE, use returns observed up to the cap and document this
-finite-rollout approximation to the continuing-horizon objective. If your
-chosen variant uses a learned baseline and truncation bootstrap, document
-that choice with the comparison conditions. Export the learned probability
-rows and freeze them for evaluation.
+The implementation is in `agents/reinforce/train.py`. It samples from a
+tabular softmax policy, computes discounted Monte Carlo returns through the
+episode cap, and updates policy logits with a running state-value baseline.
+It uses a training-only core pickup bonus and a shortest-path action mask to
+prioritize collecting all cores before the exit; exported probabilities are
+masked the same way. Logs record the environment score, success, cores
+collected and elapsed time. The finite cap has no bootstrap, so this remains
+a finite-rollout approximation. Train seeds 0–4 with:
+
+```powershell
+python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
+```
+
+The frozen probability tables are saved under `policies/reinforce` and can be
+loaded by Agent Playback and evaluation.
 
 ## Export and verify
 
