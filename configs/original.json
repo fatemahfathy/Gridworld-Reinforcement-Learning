@@ -1,0 +1,76 @@
+{
+  "size": 6,
+  "walls": [
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      3
+    ]
+  ],
+  "collectibles": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      5,
+      0
+    ]
+  ],
+  "starts": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "goal": [
+    5,
+    5
+  ],
+  "start_distribution": "predefined",
+  "intended_probability": 1,
+  "collectible_reward": 5,
+  "goal_reward": 20,
+  "step_penalty": -1,
+  "collision_penalty": -5,
+  "max_steps": 100
+}
