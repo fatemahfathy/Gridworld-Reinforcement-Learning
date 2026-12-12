@@ -50,7 +50,7 @@ The trained agents are tested without retraining on:
 ## Project structure
 
 ```
-gridworld-rl/
+Gridworld-Reinforcement-Learning/
 ├── gridworld/     # environment and visualization
 ├── agents/        # one file per algorithm
 ├── experiments/   # comparison and plots
@@ -62,8 +62,8 @@ gridworld-rl/
 ## Getting started
 
 ```bash
-git clone https://github.com/<username>/gridworld-rl.git
-cd gridworld-rl
+git clone https://github.com/fatemahfathy/Gridworld-Reinforcement-Learning.git
+cd Gridworld-Reinforcement-Learning
 pip install -r requirements.txt
 ```
 
@@ -73,10 +73,10 @@ Run instructions will be added once the code is ready.
 
 | Member | Responsibility |
 |---|---|
-| Name 1 | Environment, visualization, interface, bonus variants |
-| Name 2 | Value Iteration |
-| Name 3 | Q-Learning |
-| Name 4 | REINFORCE |
+| Mostafa Waleed | Environment, visualization, interface, bonus variants |
+| Wessam Elhaddad | Value Iteration |
+| Fatemah Fathy | Q-Learning |
+| Nourhan Mostafa | REINFORCE |
 
 ## Workflow
 
