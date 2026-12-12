@@ -66,7 +66,7 @@ pi(s) <- argmax_a  sum p * (r + gamma * V(s') * (1 - done))   # ties broken by t
 
 | Parameter | Value | Note |
 | --- | --- | --- |
-| Discount factor $\gamma$ | 0.95 | Same as the other two agents |
+| Discount factor $\gamma$ | 0.99 | Same as Q-Learning and REINFORCE |
 | Convergence threshold $\theta$ | $10^{-6}$ | Bellman residual |
 | Maximum sweeps | 10,000 | Never reached |
 | Tie-breaking | Random among equal actions, seeded | `--tie-break first` gives one policy for every seed |
@@ -95,20 +95,21 @@ Five planning runs, one per seed:
 | Expected episode return from the start distribution | 14.00 |
 | Sanity check, 100 sampled episodes per seed | Return 14.15 (SD 0.79), success 100%, 10.85 moves, 1 item collected |
 | Values across seeds | Identical |
-| Policies across seeds | Differ in 23–26 of the 216 non-terminal states, always between equally good actions |
+| Policies across seeds | Differ in 32–34 of the 216 non-terminal states, always between equally good actions |
 
 The sanity check is not the report's evaluation. It samples the three starts unevenly over 100 episodes,
 which is why its return differs from the exact 14.00. Use `evaluate.py` for the comparison across methods.
 
-The planned routes reproduce the hand-computed "quickest route with one core" in `docs/design.md`:
+The planned routes (seed 0) reproduce the hand-computed "quickest route with one core" in `docs/design.md`:
 
 | Start | Route | Moves | Return | $V(s)$, discounted |
 | --- | --- | --- | --- | --- |
-| (0,0) | D D D D D U R R R R D R | 12 | 13 | 6.26 |
-| (1,0) | D D D D U R R R R D R | 11 | 14 | 7.64 |
-| (2,0) | D D D U R R R R D R | 10 | 15 | 9.09 |
+| (0,0) | D D D D D R U R R R R D | 12 | 13 | 11.35 |
+| (1,0) | D D D D R U R R R R D | 11 | 14 | 12.47 |
+| (2,0) | D D D R U R R R R D | 10 | 15 | 13.61 |
 
-Each route goes down to the item at (5,0), back up one cell, along row 4, and down into the goal.
+Each route goes down to the item at (5,0), climbs back to row 4, runs along it, and drops into the goal.
+Other seeds pick different but equally short orderings of the same moves.
 
 ![Bellman residual and greedy return per sweep](../results/value_iteration/convergence.png)
 
@@ -116,8 +117,8 @@ Each route goes down to the item at (5,0), back up one cell, along row 4, and do
 
 **Why exactly 13 sweeps.** Movement is deterministic in the original game and every state can reach the goal.
 After $k$ sweeps, $V_k$ is the best $k$-step value. Once $k$ covers the longest optimal route, the values stop
-changing and the residual becomes exactly 0. The greedy return settles at its final 14.00 between sweeps 7
-and 9, depending on the seed, before the values finish converging. It is not monotonic: an intermediate
+changing and the residual becomes exactly 0. The greedy return settles at its final 14.00 at sweep 8
+or 9, depending on the seed, before the values finish converging. It is not monotonic: an intermediate
 greedy policy can briefly take a worse route (return 11) before the values settle.
 
 ### Discount factor sensitivity (seed 0, original environment)

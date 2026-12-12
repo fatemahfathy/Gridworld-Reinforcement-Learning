@@ -83,13 +83,13 @@ class ValueIterationAgent:
     Typical use::
 
         env = Gridworld("original")
-        agent = ValueIterationAgent(env, gamma=0.95, theta=1e-6, seed=0)
+        agent = ValueIterationAgent(env, gamma=0.99, theta=1e-6, seed=0)
         result = agent.train()
         action = agent.select_action(env.reset(seed=0))
         agent.save_policy()  # policies/value_iteration/seed_0.json
     """
 
-    def __init__(self, env, gamma: float = 0.95, theta: float = 1e-6,
+    def __init__(self, env, gamma: float = 0.99, theta: float = 1e-6,
                  max_iterations: int = 10_000, seed: int = 0, tie_break: str = "random"):
         if not 0.0 <= gamma < 1.0:
             raise ValueError("gamma must be in [0, 1) so that Value Iteration converges.")
@@ -419,7 +419,7 @@ def _policy_digest(policy: np.ndarray) -> str:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Plan, export and check Value Iteration policies.")
     parser.add_argument("--seeds", nargs="+", type=int, default=list(DEFAULT_SEEDS))
-    parser.add_argument("--gamma", type=float, default=0.95)
+    parser.add_argument("--gamma", type=float, default=0.99)
     parser.add_argument("--theta", type=float, default=1e-6)
     parser.add_argument("--max-iterations", type=int, default=10_000)
     parser.add_argument("--tie-break", choices=("random", "first"), default="random")
