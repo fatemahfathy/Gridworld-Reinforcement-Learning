@@ -749,6 +749,9 @@ Policies are in `policies/`, training logs in `training_logs/`, and evaluation
 outputs in `results/robustness/`. The comparison tables and figures are in `results/comparison/`. They were
 produced with Python 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2 and pygame 2.6.1.
 
+A short recording of the app, `docs/demo.gif`, shows the three frozen policies on the original game and on a
+held-out start in the top-right pocket. The live demonstration is `python main.py`.
+
 Reproducibility check (`results/comparison/training_time.csv`):
 
 - **Value Iteration and Q-Learning.** Retraining reproduces all ten committed policies exactly.

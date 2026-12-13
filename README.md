@@ -3,6 +3,13 @@
 A Python tabular reinforcement-learning project comparing Value Iteration,
 Q-Learning and REINFORCE in a shared 6×6 Treasure Hunt Gridworld.
 
+![The three trained agents playing the original game, then a held-out start in the top-right pocket](docs/demo.gif)
+
+*The three frozen policies in the app. First the original game, where all
+three reach the exit. Then a held-out start at (1,5), where only Value
+Iteration escapes. Recorded with the app's own drawing code by
+`python -m examples.record_demo`.*
+
 ## Environment
 
 The environment is a 6×6 board with walls, three optional energy cores and

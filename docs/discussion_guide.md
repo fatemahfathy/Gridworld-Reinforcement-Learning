@@ -208,4 +208,4 @@ Every number here is taken from [report.md](report.md).
    the top-right pocket. Value Iteration exits (score 18), Q-Learning keeps walking into a wall (−580), and
    REINFORCE wanders until time runs out (−245). Seeds 2 and 4 show the same thing.
 4. Under **Training Progress**, show the learning curves.
-5. As a backup, show report Figures 3 and 4.
+5. As a backup, play `docs/demo.gif`, which records steps 2 and 3, and show report Figures 3 and 4.

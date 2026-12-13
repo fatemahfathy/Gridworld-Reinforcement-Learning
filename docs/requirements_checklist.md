@@ -27,7 +27,7 @@ they are listed under **Open items** at the end.
 | 2.3 Same game, rewards and comparable conditions; differences stated | Met | All train on `original` with seeds 0–4 and γ = 0.99. Differences are in Report 3.4 (Table 4) |
 | 2.4 Readable modules | Met | `gridworld/` (game), `agents/` (methods), `evaluate.py` and `experiments/` (evaluation), `tests/` |
 | 2.4 Comments on the environment, algorithm updates and training/evaluation | Met | Comments and docstrings in `gridworld/environment.py`, `gridworld/configuration.py`, the update steps of all three agents, `evaluate.py` and `experiments/compare.py` |
-| 2.5 Visualization of the game or learned behaviour | Met | `python main.py`: manual play, playback of any trained policy on any condition, all three policies side by side, and live training charts. Plots: Report Figures 3 and 4 |
+| 2.5 Visualization of the game or learned behaviour | Met | `python main.py`: manual play, playback of any trained policy on any condition, all three policies side by side, and live training charts. Recording: `docs/demo.gif`. Plots: Report Figures 3 and 4 |
 
 ## 3. Evaluate the agents (2 points)
 
@@ -86,7 +86,7 @@ they are listed under **Open items** at the end.
 | Deliverable | Where |
 | --- | --- |
 | 1. Source code and instructions to run it | This repository; README sections "Installation" to "Evaluation and results" |
-| 2. Game visualization or demonstration | `python main.py` |
+| 2. Game visualization or demonstration | `python main.py`; recording in `docs/demo.gif` |
 | 3. Final report with results | `docs/report.md` and `docs/report.pdf` |
 | 4. Team contribution log | `docs/contribution_log.md` |
 
