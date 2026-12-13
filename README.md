@@ -71,6 +71,22 @@ Policies are saved under `policies/q_learning/`; progress logs are saved under
 four integer action IDs. True terminal states do not bootstrap; external
 100-step truncations do bootstrap.
 
+## REINFORCE training
+
+Run the app from the repository root with `python main.py`. Train the
+REINFORCE policies and write progress logs for seeds 0–4 with:
+
+```bash
+python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
+```
+
+The trainer uses discounted Monte Carlo returns (`gamma=0.99`) and a running
+state-value baseline. It samples from all four actions and learns from the
+environment's rewards without path-based restrictions or extra reward
+bonuses. Returns stop at the 100-step cap, with no truncation bootstrap.
+Policy tables and progress logs are saved under `policies/reinforce/` and
+`training_logs/reinforce/`.
+
 ## Evaluation and results
 
 After all three algorithms have exported policies for seeds 0–4, run:
@@ -90,16 +106,6 @@ policies are available:
 python evaluate.py --demo-random --seeds 0 1 --episodes 3
 ```
 
-Run the app from the repository root with `python main.py`. Train the
-REINFORCE policies and write progress logs for seeds 0–4 with:
-
-```bash
-python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
-```
-
-The trained policy tables are saved in `policies/reinforce/`; training logs
-are saved in `training_logs/reinforce/`. Install dependencies with
-`pip install -r requirements.txt` first.
 Do not interpret the random smoke test as an algorithm comparison. Final
 performance numbers and plots belong in the report only after all trained
 policies have been generated.

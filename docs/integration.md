@@ -44,11 +44,11 @@ your frozen greedy actions as an integer vector indexed by state ID.
 The implementation is in `agents/reinforce/train.py`. It samples from a
 tabular softmax policy, computes discounted Monte Carlo returns through the
 episode cap, and updates policy logits with a running state-value baseline.
-It uses a training-only core pickup bonus and a shortest-path action mask to
-prioritize collecting all cores before the exit; exported probabilities are
-masked the same way. Logs record the environment score, success, cores
-collected and elapsed time. The finite cap has no bootstrap, so this remains
-a finite-rollout approximation. Train seeds 0–4 with:
+It samples from all four actions and learns from the environment's rewards,
+without a training-only pickup bonus or shortest-path action mask. Logs record
+the environment score, success, cores collected and elapsed time. The finite
+cap has no bootstrap, so this remains a finite-rollout approximation. Train
+seeds 0–4 with:
 
 ```powershell
 python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
