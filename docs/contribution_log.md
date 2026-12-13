@@ -66,6 +66,7 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `c54ec5e` | 2026-12-13 | Add a discussion guide so every member can explain the project |
 | `9ed2fd6` | 2026-12-13 | Add a recorded demo of the three agents playing |
 | `c4e020f` | 2026-12-13 | Add the team presentation |
+| (this commit) | 2026-12-13 | Remove the discussion guide from the repository |
 
 Report sections from this work:
 

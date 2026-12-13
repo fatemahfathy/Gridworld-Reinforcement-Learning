@@ -62,7 +62,7 @@ they are listed under **Open items** at the end.
 | --- | --- | --- |
 | 5.1 A team of five with agreed responsibilities | **Open** | The team has four members (see Open items). Responsibilities are in the README and GitHub issues #1–#11 |
 | 5.2 Contribution log with each member's tasks and evidence | Met | [docs/contribution_log.md](contribution_log.md): issues, pull requests and commits per member |
-| 5.3 Every member can explain the project and their own part | Prepared; **team action** | `docs/presentation.pptx` gives every member slides with speaker notes; `docs/discussion_guide.md` has each member's points and likely questions. Each member still has to rehearse |
+| 5.3 Every member can explain the project and their own part | Prepared; **team action** | `docs/presentation.pptx` gives every member slides with speaker notes. Each member still has to rehearse |
 
 ## 6. Bonus: robustness under unseen changes (up to 5 points)
 
@@ -96,8 +96,8 @@ they are listed under **Open items** at the end.
 1. **Team size.** The brief asks for five members and the team has four. Ask the instructor whether four is
    accepted, and say so in the submission if it was agreed.
 2. **Presentation.** Every member must be able to explain the whole project and their own part. Rehearse with
-   `docs/presentation.pptx` and `docs/discussion_guide.md`. Each member should also add how they used AI tools,
-   if at all, to the contribution log.
+   `docs/presentation.pptx` and its speaker notes. Each member should also add how they used AI tools, if at all,
+   to the contribution log.
 
 ## How this was checked
 

@@ -208,7 +208,5 @@ For the presentation:
 
 - Slides: [docs/presentation.pptx](docs/presentation.pptx). Each slide names
   its presenter and has speaker notes.
-- Preparation: [docs/discussion_guide.md](docs/discussion_guide.md), with each
-  member's points and likely questions.
 - Brief check: [docs/requirements_checklist.md](docs/requirements_checklist.md)
   maps every item of the brief to where the project meets it.
