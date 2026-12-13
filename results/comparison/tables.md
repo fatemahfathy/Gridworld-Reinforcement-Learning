@@ -31,7 +31,7 @@
 | Method | Budget | Time per seed, re-measured here (s) | Time per seed, as logged (s) | Final training return | First 50-episode block ≥ 0 | First block ≥ 10 (range) |
 |---|---|---|---|---|---|---|
 | Value Iteration | 13 sweeps (to theta 1e-6) | 0.009 ± 0.001 | 0.008 ± 0.001 | 14.00 ± 0.00 | — | — |
-| Q-Learning | 10,000 episodes | 2.497 ± 0.053 | 2.710 ± 0.066 | 12.44 ± 0.67 | episode 1,620 | episode 2,870 (2700-3000) |
+| Q-Learning | 10,000 episodes | 2.497 ± 0.053 | 2.034 ± 0.078 | 12.44 ± 0.67 | episode 1,620 | episode 2,870 (2700-3000) |
 | REINFORCE | 10,000 episodes | 2.871 ± 0.101 | 31.880 ± 2.834 | 11.28 ± 0.72 | episode 2,430 | episode 6,680 (5400-7800) |
 
 ### Cross-check: exact expected values from the model (mean ± SD across 5 seeds)
