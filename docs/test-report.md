@@ -1,6 +1,6 @@
 # Test report
 
-`python -m unittest discover -s tests -v` ran 31 tests and all 31 passed
+`python -m unittest discover -s tests -v` ran 38 tests and all 38 passed
 (Linux, Python 3.13, dependencies from `requirements.txt`).
 
 The full evaluation, `python evaluate.py`, ran 6,000 episodes using the trained

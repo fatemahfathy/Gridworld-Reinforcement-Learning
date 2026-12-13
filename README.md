@@ -110,6 +110,34 @@ Do not interpret the random smoke test as an algorithm comparison. Final
 performance numbers and plots belong in the report only after all trained
 policies have been generated.
 
+To turn the evaluation into the report's tables and figures, run:
+
+```bash
+python -m experiments.compare
+```
+
+This writes the following to `results/comparison/`:
+
+- mean ± SD and 95% confidence intervals across seeds;
+- the change from the original condition and the ranking per condition;
+- training cost and convergence;
+- an exact model-based cross-check of every policy;
+- a summary of every failed episode;
+- the convergence and robustness figures.
+
+Add `--time-training` to re-time all three trainers on one machine. This
+writes `results/comparison/training_time.csv`.
+
+| Condition | Value Iteration | Q-Learning | REINFORCE |
+| --- | --- | --- | --- |
+| Original: mean return, success | 13.99, 100% | 13.99, 100% | 10.73, 100% |
+| Different starts | 17.01, 100% | −103.98, 74.8% | −56.86, 84.2% |
+| Slippery movement | −1.44, 100% | −1.77, 100% | −13.05, 99.0% |
+| Smaller core reward | 11.49, 100% | 11.49, 100% | 8.23, 100% |
+
+Each cell is the mean over 5 training seeds × 100 frozen-policy episodes. The
+full analysis is in [docs/report.md](docs/report.md).
+
 ## Team responsibilities
 
 | Team member | Responsibility |
@@ -147,6 +175,6 @@ GRIDWORLD.md
 
 ## Report
 
-The report outline and the sections requiring measured results are in
-[docs/report.md](docs/report.md). Final numerical comparisons are intentionally
-left pending until all team policies exist; no benchmark results are fabricated.
+The report is [docs/report.md](docs/report.md). Every number in it comes from
+the committed files in `results/`. The team contribution log is
+[docs/contribution_log.md](docs/contribution_log.md).
