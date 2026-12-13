@@ -65,7 +65,7 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `2351602` | 2026-12-13 | Check the project against every item of the brief and close the gaps |
 | `c54ec5e` | 2026-12-13 | Add a discussion guide so every member can explain the project |
 | `9ed2fd6` | 2026-12-13 | Add a recorded demo of the three agents playing |
-| (next commit) | 2026-12-13 | Add the team presentation |
+| `c4e020f` | 2026-12-13 | Add the team presentation |
 
 Report sections from this work:
 
