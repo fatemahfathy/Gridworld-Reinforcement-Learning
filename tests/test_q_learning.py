@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -11,6 +12,12 @@ from gridworld.policies import Policy
 
 
 class QLearningTests(unittest.TestCase):
+    def setUp(self):
+        # Keep test runs out of the real training logs.
+        patcher = patch("agents.q_learning.record_progress")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_training_returns_finite_q_table_and_metrics(self):
         env = Gridworld("original")
         q_table, history = train(env, episodes=20, seed=7, log_every=10)
