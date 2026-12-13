@@ -64,7 +64,7 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(compare.main(["--out", str(out)]), 0)
             produced = {p.name for p in out.iterdir()}
             for name in ("robustness_table.csv", "rankings.csv", "training_table.csv", "failure_summary.csv",
-                         "failure_examples.json", "tables.md", "convergence.png", "robustness.png"):
+                         "failure_examples.json", "tables.md", "exact_table.csv", "convergence.png", "robustness.png"):
                 self.assertIn(name, produced)
             with (out / "robustness_table.csv").open(newline="") as stream:
                 ours = {(r["algorithm"], r["condition"]): r for r in csv.DictReader(stream)}
@@ -76,6 +76,14 @@ class EndToEndTests(unittest.TestCase):
                 self.assertAlmostEqual(float(mine["mean_return"]), float(row["mean_return"]), places=9)
                 self.assertAlmostEqual(float(mine["return_sd"]), float(row["return_sd_across_seeds"]), places=9)
                 self.assertAlmostEqual(float(mine["success_rate"]), float(row["success_rate"]), places=9)
+            with (out / "exact_table.csv").open(newline="") as stream:
+                exact = {(r["algorithm"], r["condition"]): r for r in csv.DictReader(stream)}
+            # The optimal planner's exact value from the three original starts is (13 + 14 + 15) / 3.
+            self.assertAlmostEqual(float(exact[("value_iteration", "original")]["expected_return"]), 14.0)
+            self.assertAlmostEqual(float(exact[("value_iteration", "original")]["success_probability"]), 1.0)
+            # Exact and sampled values agree to within a few points everywhere.
+            for key, row in exact.items():
+                self.assertLess(abs(float(row["expected_return"]) - float(ours[key]["mean_return"])), 5.0, key)
             examples = json.loads((out / "failure_examples.json").read_text())
             with (ROBUSTNESS / "failures.jsonl").open() as stream:
                 failed = {(json.loads(line)["algorithm"], json.loads(line)["variant"]) for line in stream}

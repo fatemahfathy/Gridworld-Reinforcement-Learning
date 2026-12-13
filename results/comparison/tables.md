@@ -34,6 +34,23 @@
 | Q-Learning | 10,000 episodes | 2.497 ± 0.053 | 2.710 ± 0.066 | 12.44 ± 0.67 | episode 1,620 | episode 2,870 (2700-3000) |
 | REINFORCE | 10,000 episodes | 2.871 ± 0.101 | 31.880 ± 2.834 | 11.28 ± 0.72 | episode 2,430 | episode 6,680 (5400-7800) |
 
+### Cross-check: exact expected values from the model (mean ± SD across 5 seeds)
+
+| Method | Condition | Expected return | 95% CI | Success probability | Sampled mean return (above) |
+|---|---|---|---|---|---|
+| Value Iteration | Original | 14.00 ± 0.00 | [14.00, 14.00] | 100.0% ± 0.0 | 13.99 |
+| Value Iteration | Random starts | 17.00 ± 0.00 | [17.00, 17.00] | 100.0% ± 0.0 | 17.01 |
+| Value Iteration | Slippery moves | -0.59 ± 0.34 | [-1.01, -0.16] | 100.0% ± 0.0 | -1.44 |
+| Value Iteration | Core reward 2.5 | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
+| Q-Learning | Original | 14.00 ± 0.00 | [14.00, 14.00] | 100.0% ± 0.0 | 13.99 |
+| Q-Learning | Random starts | -106.02 ± 32.98 | [-146.96, -65.08] | 75.8% ± 1.9 | -103.98 |
+| Q-Learning | Slippery moves | -1.02 ± 0.08 | [-1.12, -0.91] | 100.0% ± 0.0 | -1.77 |
+| Q-Learning | Core reward 2.5 | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
+| REINFORCE | Original | 10.80 ± 1.01 | [9.55, 12.05] | 100.0% ± 0.0 | 10.73 |
+| REINFORCE | Random starts | -58.05 ± 2.58 | [-61.26, -54.84] | 83.0% ± 0.5 | -56.86 |
+| REINFORCE | Slippery moves | -10.09 ± 2.07 | [-12.66, -7.52] | 99.8% ± 0.1 | -13.05 |
+| REINFORCE | Core reward 2.5 | 8.30 ± 1.01 | [7.05, 9.55] | 100.0% ± 0.0 | 8.23 |
+
 ### Failed evaluation episodes
 
 | Method | Condition | Failures | Timed out | Mean return | What the agent was doing | Most common start cells |
