@@ -1,0 +1,4 @@
+algorithm,condition,failures,timed_out,mean_return,patterns,top_start_cells,failures_per_seed
+q_learning,starting_states,126,126,-460.23809523809524,stuck against a wall: 93; oscillating between two cells: 33,"(1, 4): 33; (1, 3): 22; (0, 5): 20; (1, 5): 20; (0, 2): 16; (0, 3): 15",0: 29; 1: 23; 2: 24; 3: 27; 4: 23
+reinforce,starting_states,79,79,-273.1645569620253,wandering: 79,"(0, 5): 15; (1, 4): 15; (1, 3): 12; (1, 5): 11; (0, 2): 9; (0, 3): 7",0: 14; 1: 15; 2: 16; 3: 19; 4: 15
+reinforce,transition_change,5,5,-251.0,wandering: 5,"(1, 0): 3; (0, 0): 1; (2, 0): 1",0: 1; 1: 1; 2: 2; 3: 1

@@ -1,0 +1,13 @@
+condition,algorithm,rank,mean_return,success_rate
+original,value_iteration,1,13.994,1.0
+original,q_learning,1,13.994,1.0
+original,reinforce,3,10.734,1.0
+starting_states,value_iteration,1,17.014,1.0
+starting_states,q_learning,3,-103.976,0.748
+starting_states,reinforce,2,-56.858,0.842
+transition_change,value_iteration,1,-1.444,1.0
+transition_change,q_learning,2,-1.766,1.0
+transition_change,reinforce,3,-13.048,0.99
+reward_change,value_iteration,1,11.494,1.0
+reward_change,q_learning,1,11.494,1.0
+reward_change,reinforce,3,8.234,1.0
