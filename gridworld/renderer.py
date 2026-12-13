@@ -357,7 +357,7 @@ class LabApp:
             if not selected:
                 label(self.surface, "Waiting for a training log", (x+14, 228), 19, MUTED)
                 continue
-            window = 20
+            window = 20 if method == "reinforce" else 1
             plotted = []
             for i, point in enumerate(selected):
                 recent = selected[max(0, i-window+1):i+1]
@@ -365,7 +365,8 @@ class LabApp:
             x_min, x_max = plotted[0][0], plotted[-1][0]
             low, high = min(p[1] for p in plotted), max(p[1] for p in plotted)
             last = plotted[-1]
-            label(self.surface, f"{metric_name.replace('_', ' ').capitalize()} (20-episode average)",
+            average_label = " (20-episode average)" if method == "reinforce" else ""
+            label(self.surface, f"{metric_name.replace('_', ' ').capitalize()}{average_label}",
                   (x+14, 220), 16, MUTED)
             xy = [(x+42 + round(270*(episode-x_min)/max(1, x_max-x_min)),
                    509-round(240*(value-low)/(high-low or 1)))
