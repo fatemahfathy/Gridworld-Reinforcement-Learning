@@ -31,6 +31,8 @@ then evaluated on the original scenario and three held-out variants.
 Use Python 3.10 or later:
 
 ```bash
+git clone https://github.com/fatemahfathy/Gridworld-Reinforcement-Learning.git
+cd Gridworld-Reinforcement-Learning
 python -m venv .venv
 # Windows PowerShell:
 .venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -104,6 +106,7 @@ policies have been generated.
 ## Project structure
 
 ```text
+Gridworld-Reinforcement-Learning/
 gridworld/
 agents/
 experiments/
