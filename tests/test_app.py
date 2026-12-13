@@ -35,7 +35,9 @@ class ApplicationTests(unittest.TestCase):
             pg.event.post(pg.event.Event(pg.KEYDOWN, key=pg.K_r))
             app.events()
             self.assertEqual(app.runs["manual"].env.steps, 0)
-            app.open_screen("compare")
+            with TemporaryDirectory() as directory, \
+                    patch("gridworld.renderer.policy_path", return_value=Path(directory) / "missing.json"):
+                app.open_screen("compare")
             self.assertEqual(set(app.runs), set(ALGORITHMS))
             self.assertEqual(set(app.errors), set(ALGORITHMS))
             app.draw_game()

@@ -1,0 +1,62 @@
+{
+  "algorithm": "value_iteration",
+  "seed": 0,
+  "environment": "original",
+  "gamma": 0.99,
+  "theta": 1e-06,
+  "tie_break": "random",
+  "iterations": 13,
+  "converged": true,
+  "final_residual": 0.0,
+  "model_seconds": 0.003207492999990791,
+  "planning_seconds": 0.00391334599999027,
+  "total_seconds": 0.007120838999981061,
+  "expected_return_from_starts": 14.0,
+  "policy_sha256_12": "962b1a310509",
+  "policy_file": "policies/value_iteration/seed_0.json",
+  "start_state_values": {
+    "(0, 0, 7)": 11.348232306787251,
+    "(1, 0, 7)": 12.472961926047729,
+    "(2, 0, 7)": 13.609052450553262
+  },
+  "sanity_check": {
+    "note": "Not the report's evaluation; use evaluate.py for that.",
+    "evaluation_seed": 2024,
+    "episodes": 100,
+    "mean_return": 14.15,
+    "return_sd": 0.792148975887743,
+    "success_rate": 1.0,
+    "mean_steps": 10.85,
+    "mean_items_collected": 1
+  },
+  "residuals": [
+    19.0,
+    18.81,
+    18.621899999999997,
+    18.435680999999995,
+    18.25132419,
+    18.068810948099998,
+    17.888122838618997,
+    17.709241610232805,
+    17.53214919413048,
+    17.35682770218917,
+    2.6663432891252405,
+    2.639679856233988,
+    0.0
+  ],
+  "greedy_returns": [
+    -100.0,
+    -95.0,
+    -95.0,
+    -95.0,
+    11.0,
+    11.0,
+    11.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0
+  ]
+}
