@@ -1,5 +1,8 @@
-# Environment test report
+# Test report
 
-The Windows Python 3.13 environment ran 14 tests. Thirteen passed, including the environment and policy tests, the 6,000-episode test-fixture evaluation, and the Pygame manual and agent playback integration checks. The plot smoke test requires Matplotlib, which was not installed in that environment. Install all dependencies in `requirements.txt` to run the complete suite.
+`python -m unittest discover -s tests -v` ran 31 tests and all 31 passed
+(Linux, Python 3.13, dependencies from `requirements.txt`).
 
-The evaluation test fixture exercises the pipeline and provides no trained-agent benchmarks. Each teammate must export five policies trained on the original environment before we can run the frozen-policy comparison and analyze the actual results.
+The full evaluation, `python evaluate.py`, ran 6,000 episodes using the trained
+policies for seeds 0–4. Results are in `results/robustness/` and discussed in
+[report.md](report.md).

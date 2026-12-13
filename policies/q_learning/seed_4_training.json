@@ -1,0 +1,18 @@
+{
+  "algorithm": "q_learning",
+  "seed": 4,
+  "episodes": 10000,
+  "alpha": 0.1,
+  "gamma": 0.99,
+  "epsilon_start": 1.0,
+  "epsilon_min": 0.05,
+  "epsilon_decay": 0.9993,
+  "policy_path": "policies/q_learning/seed_4.json",
+  "last_training_window": {
+    "episode": 10000.0,
+    "mean_return": 12.78,
+    "success_rate": 1.0,
+    "epsilon": 0.05,
+    "elapsed_seconds": 1.9504384570000184
+  }
+}

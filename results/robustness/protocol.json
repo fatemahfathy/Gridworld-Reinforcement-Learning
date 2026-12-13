@@ -1,0 +1,19 @@
+{
+  "random_demo": false,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "evaluation_seed": 123789,
+  "episodes_per_seed_per_condition": 100,
+  "conditions": [
+    "original",
+    "starting_states",
+    "transition_change",
+    "reward_change"
+  ],
+  "episode_count": 6000
+}
