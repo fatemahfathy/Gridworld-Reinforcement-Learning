@@ -9,8 +9,8 @@ and correct anything that is wrong or missing.
 | Member | GitHub | Issues owned | Pull requests | Main files |
 | --- | --- | --- | --- | --- |
 | Mostafa Waleed | kassabbb1 | #1, #3, #4, #5, #9; shares #10 | #12 (merged); approved #15 | `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `examples/check_integration.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, `docs/test-report.md`, `tests/test_gridworld.py`, `tests/test_evaluation.py`, `tests/test_app.py` |
-| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 (merged); the comparison and report PR stacked on #17 | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
-| Fatemah Fathy | fatemahfathy | #2, #7, #11; shares #10 | #15 (merged), #17; merged #12, #13, #15, #16 | Repository setup, `requirements.txt`, package `__init__.py` files, `agents/q_learning.py`, `tests/test_q_learning.py`, `README.md`, `docs/report.md`, Q-Learning policies and logs, `results/robustness/` |
+| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 (merged); the comparison and report PR | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
+| Fatemah Fathy | fatemahfathy | #2, #7, #11; shares #10 | #15 and #17 (merged); merged #12, #13, #15, #16, #17 | Repository setup, `requirements.txt`, package `__init__.py` files, `agents/q_learning.py`, `tests/test_q_learning.py`, `README.md`, `docs/report.md`, Q-Learning policies and logs, `results/robustness/` |
 | Nourhan Mostafa | NorhannMostafaa1 | #8; shares #10 | #14 and #16 (merged) | `agents/reinforce/`, `tests/test_reinforce.py`, REINFORCE policies and logs, the REINFORCE training chart in `gridworld/renderer.py` |
 
 ## Pull requests
@@ -22,7 +22,7 @@ and correct anything that is wrong or missing.
 | #14 | Implement REINFORCE training and progress logs | NorhannMostafaa1 | NorhannMostafaa1 | 2026-12-13 |
 | #15 | Implement Q-Learning Agent (approved by kassabbb1) | fatemahfathy | fatemahfathy | 2026-12-13 |
 | #16 | Fix REINFORCE training fairness and progress chart | NorhannMostafaa1 | fatemahfathy | 2026-12-13 |
-| #17 | Add Q-Learning outputs, evaluation results and report | fatemahfathy | open at the time of writing | — |
+| #17 | Add Q-Learning outputs, evaluation results and report | fatemahfathy | fatemahfathy | 2026-12-13 |
 
 ## Commits by member
 
