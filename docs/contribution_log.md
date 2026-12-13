@@ -59,15 +59,26 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `6017ae2` | 2026-12-13 | Add the cross-method comparison tables, figures and failure analysis |
 | `e5f41a1` | 2026-12-13 | Cross-check the sampled evaluation with exact model-based values |
 | `8ed3837` | 2026-12-13 | Regenerate the comparison tables from the training logs in #17 |
-| (next commit) | 2026-12-13 | Complete the report and add this contribution log |
+| `3996a76` | 2026-12-13 | Complete the report and add the team contribution log |
+| `737e3a5` | 2026-12-13 | Record PR #17 as merged in the contribution log |
+| `5bfdfda` | 2026-12-13 | Number and caption every figure and table in the report |
+| (next commit) | 2026-12-13 | Check the project against the brief: code comments, assumptions, reward and state analysis, PDF |
 
 Report sections from this work:
 
-- 2.1–2.3: map, MDP details, test conditions
+- 2.1–2.3: map, MDP details and assumptions, test conditions
 - 3.1 equations, 3.4, and section 4
-- 5.1 additions, 5.3–5.7
+- 5.1 additions, 5.3–5.8
 - 6.2 and 6.4–6.6, the extra limitations, section 7
 - additions to section 8
+
+Comments added to teammates' files, with no change to behaviour (brief item 2.4 asks for comments on the
+environment, the algorithm updates and the training and evaluation process). The owners should check them:
+
+- `gridworld/environment.py`, `gridworld/configuration.py` and `gridworld/policies.py` (Mostafa Waleed)
+- `evaluate.py` (Mostafa Waleed)
+- `agents/q_learning.py` (Fatemah Fathy)
+- `agents/reinforce/train.py` (Nourhan Mostafa)
 
 ### Fatemah Fathy (fatemahfathy): setup, Q-Learning, README, report
 

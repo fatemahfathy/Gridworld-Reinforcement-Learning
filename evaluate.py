@@ -21,6 +21,8 @@ def write_csv(path, rows):
 
 
 def run(seeds, episodes, evaluation_seed, destination, demo_random=False, make_plot=True):
+    """Play every frozen policy on every condition and write the results to destination."""
+    # Load the 15 frozen policies (3 methods x 5 training seeds). Nothing is retrained here.
     validation = Gridworld()
     policies = {}
     for algorithm in ALGORITHMS:
@@ -30,6 +32,9 @@ def run(seeds, episodes, evaluation_seed, destination, demo_random=False, make_p
                 if not path.is_file():
                     raise FileNotFoundError(f"Missing trained policy: {path}")
                 policies[algorithm, seed] = Policy.load(validation, path)
+    # Paired episodes: for each training seed, draw one list of (environment seed, action seed) pairs.
+    # Every method and every condition replays the same list, so they face the same start cells and
+    # the same random numbers. These seeds come from evaluation_seed, never from training.
     rng = Random(evaluation_seed)
     paired_seeds = {seed: [(rng.getrandbits(64), rng.getrandbits(64))
                            for _ in range(episodes)] for seed in seeds}
@@ -48,6 +53,7 @@ def run(seeds, episodes, evaluation_seed, destination, demo_random=False, make_p
                     action_rng = Random(action_seed)
                     policy = policies.get((method, seed))
                     trajectory = []
+                    # Run one episode until the exit or the 100-step limit, recording each transition.
                     while not (env.terminated or env.truncated):
                         action = policy.action(state, action_rng) if policy else action_rng.randrange(4)
                         next_state, reward, _, _, info = env.step(action)
@@ -57,9 +63,10 @@ def run(seeds, episodes, evaluation_seed, destination, demo_random=False, make_p
                            "episode": episode, "env_seed": env_seed, "action_seed": action_seed,
                            **env.get_episode_statistics()}
                     rows.append(row)
-                    if not row["success"]:
+                    if not row["success"]:  # keep the full trajectory of every failed episode
                         failures.append({**row, "trajectory": trajectory})
                 raw.extend(rows)
+                # Each training seed's 100 episodes are averaged first: the seed is the unit of variability.
                 seed_results.append((mean(r["return"] for r in rows), mean(r["success"] for r in rows),
                                      mean(r["steps"] for r in rows)))
             returns, successes, lengths = zip(*seed_results)
@@ -68,11 +75,13 @@ def run(seeds, episodes, evaluation_seed, destination, demo_random=False, make_p
                       "success_rate": mean(successes),
                       "success_sd_across_seeds": stdev(successes) if len(seeds) > 1 else None,
                       "mean_steps": mean(lengths), "evaluation_seconds": perf_counter() - clock}
+            # The original condition comes first and is the baseline for the change columns.
             if baseline is None:
                 baseline = result
             result.update(return_change=result["mean_return"] - baseline["mean_return"],
                           success_change=result["success_rate"] - baseline["success_rate"])
             summary.append(result)
+    # Rank the methods within each condition (1 = best).
     for variant in VARIANTS:
         rows = [row for row in summary if row["variant"] == variant]
         for row in rows:

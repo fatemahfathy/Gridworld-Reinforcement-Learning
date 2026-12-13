@@ -48,6 +48,23 @@ python -m unittest discover -s tests -v
 python -m examples.check_integration
 ```
 
+## Run Value Iteration
+
+The Value Iteration planner is in `agents/value_iteration.py`. It plans on the
+original environment's transition model with seeds 0–4 (the seed only breaks
+ties between equally good actions), exports one deterministic policy per seed,
+and writes the Bellman residual per sweep as its training log.
+
+```bash
+python -m agents.value_iteration
+```
+
+Use `--help` for the options (`--gamma`, `--theta`, `--seeds`, `--no-save`,
+`--no-plot`). Policies are saved under `policies/value_iteration/`, logs under
+`training_logs/value_iteration/`, and its tables and figures under
+`results/value_iteration/`. Details are in
+[docs/value_iteration.md](docs/value_iteration.md).
+
 ## Train Q-Learning
 
 The Q-Learning implementation is in `agents/q_learning.py`. It trains five

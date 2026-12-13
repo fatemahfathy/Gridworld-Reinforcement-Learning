@@ -82,6 +82,24 @@ Its expected score over the three equally likely starts is (13 + 14 + 15) / 3 = 
 - **Termination.** The step counter is not part of the state. An episode is a success if the agent reaches the
   exit within the 100 steps.
 
+**Assumptions.**
+
+- **Fully observable and Markov.** The agent observes its exact state `(row, col, remaining_mask)`. The next state
+  and reward depend only on the current state and action. The mask is what makes this true (Section 5.8).
+- **Tabular.** Every method keeps one row per state of the fixed 224-state catalog. There is no function
+  approximation, so nothing learned in one state carries over to another.
+- **External time limit.** The 100-step cap is a truncation, not a terminal state of the MDP, and the step count is
+  not observed. Q-Learning therefore bootstraps through truncation, while REINFORCE's returns are simply cut at the
+  cap.
+- **Model access.** Only Value Iteration reads the model (`get_transitions`). Q-Learning and REINFORCE learn only
+  from sampled `step()` calls.
+- **Starts.** Each episode starts at one of the three start cells, chosen uniformly at random, with all three
+  cores uncollected.
+- **Cores.** Cores are passable cells, each pays once, and collecting them is optional.
+- **Walls.** Moving into a wall or the border is a legal action that wastes the step.
+- **Discounting.** All methods plan or learn with γ = 0.99, but the reported return is the undiscounted sum of
+  rewards.
+
 ```mermaid
 flowchart TD
     Move["Intended direction"] --> Sample["Sample executed direction"]
@@ -294,6 +312,11 @@ The full run is 3 methods × 5 seeds × 4 conditions × 100 episodes = **6,000 e
 123789 (`results/robustness/protocol.json`). For a given training seed and condition, all three methods see the
 same start cells and the same random numbers.
 
+The evaluation episodes are separate from training. Their random seeds all come from the evaluation seed 123789,
+while training uses the training seeds 0–4. No evaluation episode was used to train a policy, to choose a
+hyperparameter or to pick which policy to report: each method's policies were exported at the end of training and
+then frozen.
+
 - **Variability.** The seed is the independent unit, so each seed's 100 episodes are averaged first. Results are
   reported as mean ± SD across the 5 seeds, and Section 5.3 adds 95% t-intervals (t₄ = 2.776).
 - **Change from the original.** This is a paired difference per seed.
@@ -443,12 +466,6 @@ values. The reason is the paired design: every method, and every seed, shares th
 sampling errors are therefore correlated, and the across-seed CI in Section 5.3 does not include that shared
 noise. The exact values confirm that it changes no conclusion.
 
-As a side check outside the protocol, Value Iteration was re-planned on each test condition:
-
-- **Modified dynamics:** the exact return rises only from −0.22 to +0.51 (seed 0). Most of the loss comes from
-  the harder game, not from the frozen policy.
-- **Reward schedule:** the return stays 11.50. A +2.5 core still pays for its 2-move detour.
-
 ### 5.6 Failure cases
 
 `results/robustness/failures.jsonl` holds the full trajectory of every failed episode.
@@ -528,6 +545,58 @@ original starts never lead into. Resetting the environment with each logged epis
   noisier updates.
 
 Only γ was swept systematically. Sweeps of the other hyperparameters are left as future work.
+
+### 5.8 Reward design and state representation
+
+**Reward design.** The rewards decide which route is best. Table 2 gives the route lengths and scores under the
+original rewards; Table 14 re-scores the same routes under the reward-schedule test.
+
+**Table 14.** Scores of the Table 2 routes when a core is worth +2.5 instead of +5 (deterministic moves).
+
+| Start | Direct, no cores | All three cores | Quickest route with one core |
+| --- | --- | --- | --- |
+| (0,0) | 10 | 1.5 | **10.5** |
+| (1,0) | 11 | 2.5 | **11.5** |
+| (2,0) | 12 | 3.5 | **12.5** |
+
+- **The −1 step cost** turns the score into "20 plus cores minus steps", so every method is pushed towards short
+  routes. Value Iteration and Q-Learning take the 10–12-step routes (11.0 steps on average). REINFORCE's
+  stochastic policy takes 13.0 steps on average and walks into a wall about once in four episodes. Together these
+  explain its whole 3.3-point gap on the original map (2.0 extra steps plus 0.26 × 5 for collisions).
+- **The +5 core** pays for the 2-move detour to the core at (5,0), with 3 points to spare. Collecting all three
+  needs 14 more steps and scores 9–11, which is why every policy collects exactly one core. The design makes cores
+  a real decision, not a free bonus.
+- **The +2.5 core** still pays for that detour, with 0.5 points to spare (Table 14). The frozen route therefore
+  stays the best one under the reward-schedule test, and every return falls by exactly 2.5. The exact value of
+  Value Iteration's frozen policy there, 11.50, is the mean of the three bold entries in Table 14.
+- **The −5 collision penalty** costs Value Iteration and Q-Learning nothing under deterministic moves, because
+  they never walk into a wall. Under modified dynamics, slips push the agent into walls: in successful episodes
+  Value Iteration and Q-Learning collide about 1.8 times per episode and REINFORCE about 2.9 times. At −5 each,
+  collisions account for about 9 of Value Iteration's 15.4-point drop there. These counts are implied by each
+  episode's return, length and cores collected.
+- **All-negative step rewards with zero initial Q-values** work like optimistic initial values during training:
+  an untried action (still 0) looks better than any tried one. That helps exploration along the visited route, but
+  rows that are never visited stay at 0 and export as "up", which causes Q-Learning's wall-hugging failures
+  (Cases 1–2).
+- **An earlier +50 core bonus** in the first REINFORCE version changed which route was best. It was removed so
+  that all three methods solve the same problem (Section 6.2).
+
+**State representation.** The state is `(row, col, remaining_mask)`.
+
+- **Why the mask is needed.** A core pays only the first time. Without the mask, entering a core cell would pay +5
+  or 0 depending on the past, so the problem would not be Markov: the value of a cell, and the best action in it,
+  would depend on which cores were already taken.
+- **What it costs.** The mask multiplies the 28 open cells by 8, giving 224 states, of which 212 are reachable (the
+  other 12 stand on a core whose bit is still set). Value Iteration sweeps all 224 from the model, so the size does
+  not matter to it. The sampling methods must visit a state to learn anything about it. Training from three fixed
+  starts left 112–149 of Q-Learning's rows never updated, and 163–167 of REINFORCE's rows still near-uniform. These
+  include many of the states the different-starts test begins in or passes through (Section 5.6), which is why
+  both learners drop there and Value Iteration does not.
+- **No step counter in the state.** The policies are stationary and cannot hurry as the 100-step cap approaches.
+  This keeps the table small and matches the assumption that the cap is an external time limit.
+- **Tabular, with no shared features.** Nothing learned in one cell helps a neighbouring cell. A representation
+  with shared features, such as position coordinates and the distance to the exit, could generalise to unseen
+  starts. That is left as future work (Section 6.4).
 
 
 ## 6. Discussion, challenges and conclusion
@@ -617,6 +686,7 @@ Further limitations:
 - Sweep α, ε and its decay, and the episode budgets, with more seeds.
 - Try optimistic initial values or random tie-breaking at export for Q-Learning.
 - Add a separately reported "train with random starts" arm.
+- Replace the table with shared state features so that learning generalises to unseen cells.
 
 ### 6.5 Conclusion
 
@@ -644,12 +714,12 @@ planner covers every state, but only because it is given the model.
 
 ## 7. Team contribution
 
-**Table 14.** Team contribution.
+**Table 15.** Team contribution.
 
 | Member | GitHub | Responsibility | Evidence |
 | --- | --- | --- | --- |
 | Mostafa Waleed | kassabbb1 | Environment, transition model, Pygame interface, robustness variants, evaluator (issues #1, #3, #4, #5, #9) | PR #12: `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, environment, evaluation and GUI tests; reviewed PR #15 |
-| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. Comparison PR: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4 and 5.3–5.7, and parts of 6 and 7 |
+| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. Comparison PR: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4 and 5.3–5.8, and parts of 6 and 7 |
 | Fatemah Fathy | fatemahfathy | Repository setup (#2), Q-Learning (#7), README and report (#11); merged PRs #12, #13, #15, #16, #17 | PR #15: `agents/q_learning.py`, `tests/test_q_learning.py`. PR #17: Q-Learning policies, evaluation run, report Sections 1–5.2 and 6.1. Also `README.md` |
 | Nourhan Mostafa | NorhannMostafaa1 | REINFORCE (#8) and its training-progress chart | PRs #14 and #16: `agents/reinforce/train.py`, `tests/test_reinforce.py`, REINFORCE policies and logs |
 
@@ -683,5 +753,8 @@ Reproducibility check (`results/comparison/training_time.csv`):
 
 - **Value Iteration and Q-Learning.** Retraining reproduces all ten committed policies exactly.
 - **REINFORCE.** Retraining gives a maximum probability difference of 0.03–0.10 from the committed policies, and
-  221–224 of 224 greedy actions agree. The committed policies are the ones evaluated.
+  221–224 of 224 greedy actions agree. The committed policies are the ones evaluated. The retrained runs match the
+  committed training logs return for return for the first 4,659–6,662 episodes (depending on the seed) and only
+  then drift apart. That points to floating-point differences between the two machines, where a tiny difference
+  in one probability eventually changes a sampled action, not to a difference in the code.
 - **Tests.** The suite has 38 tests, and all pass.

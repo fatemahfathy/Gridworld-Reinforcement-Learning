@@ -61,6 +61,7 @@ def train(
     epsilon = epsilon_start
 
     for episode in range(1, episodes + 1):
+        # Each training episode gets its own start from the training RNG (never the evaluation seed).
         state = env.reset(seed=rng.getrandbits(32))
         episode_return = 0.0
 
@@ -73,6 +74,7 @@ def train(
             # Termination is part of the MDP; truncation is only an external
             # time limit, so bootstrap through truncation.
             bootstrap = 0.0 if terminated else gamma * float(q_table[next_id].max())
+            # Q-Learning update: Q(s,a) <- Q(s,a) + alpha * (r + gamma * max_a' Q(s',a') - Q(s,a)).
             target = reward + bootstrap
             q_table[state_id, action] += alpha * (target - q_table[state_id, action])
 
@@ -84,6 +86,7 @@ def train(
         stats = env.get_episode_statistics()
         recent_returns.append(episode_return)
         recent_successes.append(float(stats["success"]))
+        # Explore less after every episode, but never below epsilon_min.
         epsilon = max(epsilon_min, epsilon * epsilon_decay)
 
         if episode % log_every == 0 or episode == episodes:

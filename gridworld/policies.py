@@ -11,12 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def policy_path(algorithm: str, seed: int) -> Path:
+    """Where a method's frozen policy for one training seed is stored: policies/<method>/seed_<n>.json."""
     if algorithm not in ALGORITHMS:
         raise ValueError(f"Unknown algorithm: {algorithm}")
     return ROOT / "policies" / algorithm / f"seed_{seed}.json"
 
 
 class Policy:
+    """A frozen policy: one action per state (deterministic) or four probabilities per state (stochastic)."""
+
     def __init__(self, env, table):
         array = np.asarray(table)
         count = len(env.get_states())
@@ -34,10 +37,12 @@ class Policy:
         self._table.setflags(write=False)
 
     def action(self, state, rng: Random) -> int:
+        """Look up the state's row; a stochastic policy samples its action with the given RNG."""
         row = self._table[self._env.get_state_id(state)]
         return int(row) if self._table.ndim == 1 else rng.choices(self._env.get_actions(), row)[0]
 
     def save(self, path):
+        """Write the table with the state and action order, so a loader can check it matches."""
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         document = {"schema": 1, "states": self._env.get_states(),
@@ -46,6 +51,7 @@ class Policy:
 
     @classmethod
     def load(cls, env, path):
+        """Read a saved policy and refuse it if its state or action order differs from env."""
         document = json.loads(Path(path).read_text(encoding="utf-8"))
         if (document.get("schema") != 1 or tuple(map(tuple, document["states"])) != env.get_states()
                 or tuple(document["actions"]) != env.get_actions()):
@@ -55,6 +61,7 @@ class Policy:
 
 def record_progress(algorithm: str, seed: int, iteration: int, metric: float,
                     elapsed_seconds: float, metric_name: str = "episode_return"):
+    """Append one progress row to training_logs/<method>/seed_<n>.csv (read by the Training Progress screen)."""
     path = ROOT / "training_logs" / algorithm / f"seed_{seed}.csv"
     if algorithm not in ALGORITHMS:
         raise ValueError(f"Unknown algorithm: {algorithm}")

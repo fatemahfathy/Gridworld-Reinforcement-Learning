@@ -47,6 +47,7 @@ def train(seed: int, episodes: int = 10_000, learning_rate: float = 0.01,
         trajectory = []
         rewards = []
         collected_cores = 0
+        # Play one full episode with the current softmax policy before any update (Monte Carlo).
         while True:
             state_id = env.get_state_id(state)
             probabilities = softmax(logits[state_id:state_id + 1])[0]
@@ -59,6 +60,7 @@ def train(seed: int, episodes: int = 10_000, learning_rate: float = 0.01,
             if terminated or truncated:
                 break
 
+        # Discounted return G_t of every step, computed backwards from the end of the episode.
         returns = np.empty(len(rewards), dtype=np.float64)
         running_return = 0.0
         for index in range(len(rewards) - 1, -1, -1):
@@ -66,6 +68,8 @@ def train(seed: int, episodes: int = 10_000, learning_rate: float = 0.01,
             returns[index] = running_return
 
         # REINFORCE: grad log pi(a|s) = one_hot(a) - pi(.|s).
+        # Advantage = G_t minus the running average return seen in that state (the baseline),
+        # then normalised within the episode to keep the step size stable.
         advantages = np.array([ret - (value_sum[sid] / value_count[sid]
                                       if value_count[sid] else 0.0)
                                for (sid, _, _), ret in zip(trajectory, returns)])
@@ -75,6 +79,7 @@ def train(seed: int, episodes: int = 10_000, learning_rate: float = 0.01,
                 trajectory, advantages, returns):
             gradient = -probabilities.copy()
             gradient[action] += 1.0
+            # Gradient ascent on the logits of the visited state, then update its baseline.
             logits[state_id] += learning_rate * advantage * gradient
             value_sum[state_id] += discounted_return
             value_count[state_id] += 1
