@@ -90,6 +90,16 @@ policies are available:
 python evaluate.py --demo-random --seeds 0 1 --episodes 3
 ```
 
+Run the app from the repository root with `python main.py`. Train the
+REINFORCE policies and write progress logs for seeds 0–4 with:
+
+```bash
+python -m agents.reinforce.train --seeds 0 1 2 3 4 --episodes 10000
+```
+
+The trained policy tables are saved in `policies/reinforce/`; training logs
+are saved in `training_logs/reinforce/`. Install dependencies with
+`pip install -r requirements.txt` first.
 Do not interpret the random smoke test as an algorithm comparison. Final
 performance numbers and plots belong in the report only after all trained
 policies have been generated.
