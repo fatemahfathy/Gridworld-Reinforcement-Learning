@@ -199,6 +199,16 @@ GRIDWORLD.md
 
 ## Report
 
-The report is [docs/report.md](docs/report.md). Every number in it comes from
-the committed files in `results/`. The team contribution log is
+The report is [docs/report.md](docs/report.md), also as a printable
+[PDF](docs/report.pdf). Every number in it comes from the committed files in
+`results/`. The team contribution log is
 [docs/contribution_log.md](docs/contribution_log.md).
+
+For the presentation:
+
+- Slides: [docs/presentation.pptx](docs/presentation.pptx). Each slide names
+  its presenter and has speaker notes.
+- Preparation: [docs/discussion_guide.md](docs/discussion_guide.md), with each
+  member's points and likely questions.
+- Brief check: [docs/requirements_checklist.md](docs/requirements_checklist.md)
+  maps every item of the brief to where the project meets it.

@@ -62,7 +62,10 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `3996a76` | 2026-12-13 | Complete the report and add the team contribution log |
 | `737e3a5` | 2026-12-13 | Record PR #17 as merged in the contribution log |
 | `5bfdfda` | 2026-12-13 | Number and caption every figure and table in the report |
-| (next commit) | 2026-12-13 | Check the project against the brief: code comments, assumptions, reward and state analysis, PDF |
+| `2351602` | 2026-12-13 | Check the project against every item of the brief and close the gaps |
+| `c54ec5e` | 2026-12-13 | Add a discussion guide so every member can explain the project |
+| `9ed2fd6` | 2026-12-13 | Add a recorded demo of the three agents playing |
+| (next commit) | 2026-12-13 | Add the team presentation |
 
 Report sections from this work:
 

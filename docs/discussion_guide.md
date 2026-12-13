@@ -5,7 +5,8 @@ The brief says every member must explain the whole project and their own part. T
 - **Everyone:** learn Parts 1, 2 and 4.
 - **Each member:** also learn your own section in Part 3.
 
-Every number here is taken from [report.md](report.md).
+Every number here is taken from [report.md](report.md). The slides are
+[presentation.pptx](presentation.pptx): each slide names its presenter, and its speaker notes say what to cover.
 
 ## Part 1. The project in one minute
 
