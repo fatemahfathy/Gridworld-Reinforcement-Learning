@@ -46,7 +46,7 @@ truncated after 100 steps. The environment API and map are documented in
 
 ### 2.1 Map
 
-The map, from `docs/design.md`:
+**Table 1.** The 6×6 map (from `docs/design.md`).
 
 | Row / Column | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The map, from `docs/design.md`:
 | 4 | Open | Open | Open | Open | Open | Open |
 | 5 | Core 2 | Open | Open | Wall | Open | Exit |
 
-Reference routes with deterministic moves, also from `docs/design.md`:
+**Table 2.** Reference routes with deterministic moves, and their undiscounted scores.
 
 | Start | Direct, no cores | All three cores | Quickest route with one core |
 | --- | --- | --- | --- |
@@ -82,8 +82,6 @@ Its expected score over the three equally likely starts is (13 + 14 + 15) / 3 = 
 - **Termination.** The step counter is not part of the state. An episode is a success if the agent reaches the
   exit within the 100 steps.
 
-The step logic, as shown in `docs/design.md`:
-
 ```mermaid
 flowchart TD
     Move["Intended direction"] --> Sample["Sample executed direction"]
@@ -98,9 +96,13 @@ flowchart TD
     Limit -->|No| Continue["Continue episode"]
 ```
 
+**Figure 1.** Environment step logic (from `docs/design.md`).
+
 ### 2.3 Held-out test conditions (bonus)
 
 The agents train on `original` only. The other configurations in `configs/` are used only for testing:
+
+**Table 3.** The three held-out test conditions. Each changes one factor of the original game.
 
 | Condition | Change from the original |
 | --- | --- |
@@ -199,6 +201,8 @@ that all three methods optimise the same objective.
 
 ### 3.4 How the methods differ
 
+**Table 4.** How the three methods differ.
+
 | | Value Iteration | Q-Learning | REINFORCE |
 | --- | --- | --- | --- |
 | Family | Dynamic programming | Temporal difference | Policy gradient (Monte Carlo) |
@@ -227,6 +231,8 @@ Every agent is written from scratch with NumPy and the standard library. All age
 The evaluator and the Pygame interface read only these files, never the agents' code.
 
 ### 4.2 Hyperparameters
+
+**Table 5.** Hyperparameters and training setup.
 
 | Parameter | Value Iteration | Q-Learning | REINFORCE |
 | --- | --- | --- | --- |
@@ -266,6 +272,8 @@ for episode = 1..10,000:
 export softmax(theta)
 ```
 
+**Figure 2.** Pseudocode of the three training procedures.
+
 ## 5. Experimental protocol and results
 
 ### 5.1 Protocol
@@ -297,7 +305,7 @@ same start cells and the same random numbers.
 Each value is the mean over 5 training seeds with 100 evaluation episodes each.
 ± is the standard deviation of the per-seed means.
 
-#### Mean episode return
+**Table 6.** Mean episode return (mean ± SD across 5 training seeds).
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 | --- | ---: | ---: | ---: |
@@ -306,7 +314,7 @@ Each value is the mean over 5 training seeds with 100 evaluation episodes each.
 | Modified movement dynamics | −1.44 ± 0.86 | −1.77 ± 0.90 | −13.05 ± 3.00 |
 | Modified reward schedule | 11.49 ± 0.07 | 11.49 ± 0.07 | 8.23 ± 1.38 |
 
-#### Success rate
+**Table 7.** Success rate (share of episodes that reach the exit within 100 steps).
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 | --- | ---: | ---: | ---: |
@@ -315,7 +323,7 @@ Each value is the mean over 5 training seeds with 100 evaluation episodes each.
 | Modified movement dynamics | 100% | 100% | 99.0% |
 | Modified reward schedule | 100% | 100% | 100% |
 
-#### Average episode length (steps)
+**Table 8.** Average episode length in steps.
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 | --- | ---: | ---: | ---: |
@@ -326,12 +334,16 @@ Each value is the mean over 5 training seeds with 100 evaluation episodes each.
 
 ![Success rate and mean return with 95% confidence intervals](../results/comparison/robustness.png)
 
+**Figure 3.** Success rate and mean return of the frozen policies in each condition. Bars are the mean of 5 training seeds; whiskers are 95% confidence intervals across seeds.
+
 The evaluator's own plot of the same data is `results/robustness/comparison.png`.
 
 ### 5.3 Change from the original, confidence intervals and ranking
 
-These figures are from `results/comparison/tables.md`. The 95% CIs are across training seeds, and Δ is the paired
+These numbers are from `results/comparison/tables.md`. The 95% CIs are across training seeds, and Δ is the paired
 change from the original condition.
+
+**Table 9.** 95% confidence intervals across seeds, and the paired change from the original condition.
 
 | Method | Condition | Return, 95% CI | Δ return [95% CI] | Δ success |
 | --- | --- | --- | --- | --- |
@@ -349,6 +361,8 @@ change from the original condition.
 | REINFORCE | Reward schedule | [6.52, 9.95] | −2.50 | 0 |
 
 Ranking per condition (1 = best by mean return, then success rate; equal scores share a rank):
+
+**Table 10.** Ranking of the methods in each condition.
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 | --- | --- | --- | --- |
@@ -368,8 +382,9 @@ The reward change lowers every method by exactly 2.50, which is half a core's re
 exactly one core, so the frozen policies behave exactly as before. A reward change cannot change a frozen
 policy's behaviour: it only re-scores it.
 
-
 ### 5.4 Training cost and convergence
+
+**Table 11.** Training cost and convergence on the original game (5 seeds).
 
 | | Value Iteration | Q-Learning | REINFORCE |
 | --- | --- | --- | --- |
@@ -392,6 +407,8 @@ covers every state, so sweeps and sampled episodes are not comparable units.
 
 ![Training curves](../results/comparison/convergence.png)
 
+**Figure 4.** Training convergence. Left: Q-Learning and REINFORCE training return per 50-episode block (line: mean of 5 seeds; band: min to max). Right: expected return of Value Iteration's greedy policy after each sweep. The dashed line is the optimum, 14.0.
+
 What each curve shows:
 
 - **Value Iteration** reaches the optimal expected return of 14.0 at sweep 8 (8 or 9, depending on the seed).
@@ -409,6 +426,8 @@ Each frozen policy was also evaluated exactly on each condition's model. This is
 evaluation over 100 steps, averaged over the condition's start cells, and it handles stochastic policies too
 (`results/comparison/exact_table.csv`). It removes the sampling noise of the 100 episodes, so the spread that
 remains comes only from the training seeds.
+
+**Table 12.** Exact expected return of the frozen policies, computed from each condition's model (mean ± SD across seeds).
 
 | Method | Original | Different starts | Movement dynamics | Reward schedule |
 | --- | --- | --- | --- | --- |
@@ -434,6 +453,8 @@ As a side check outside the protocol, Value Iteration was re-planned on each tes
 
 `results/robustness/failures.jsonl` holds the full trajectory of every failed episode.
 `results/comparison/failure_summary.csv` groups them:
+
+**Table 13.** Failed evaluation episodes, grouped by method and condition.
 
 | Method | Condition | Failed | What the agent did in its last 20 steps | Start cells |
 | --- | --- | --- | --- | --- |
@@ -622,6 +643,8 @@ planner covers every state, but only because it is given the model.
    Chapters 4, 6 and 13.
 
 ## 7. Team contribution
+
+**Table 14.** Team contribution.
 
 | Member | GitHub | Responsibility | Evidence |
 | --- | --- | --- | --- |
