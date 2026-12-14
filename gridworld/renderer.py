@@ -20,7 +20,7 @@ CYAN = "#66e7e3"
 GOLD = "#facb69"
 NAMES = {"value_iteration": "Value Iteration", "q_learning": "Q-Learning",
          "reinforce": "REINFORCE"}
-LABELS = ("Original", "Random starts", "Slippery movement", "Reduced core reward")
+LABELS = ("Original", "Different starts", "Movement dynamics", "Reward schedule")  # same names as the report
 KEYS = {pg.K_UP: 0, pg.K_DOWN: 1, pg.K_LEFT: 2, pg.K_RIGHT: 3,
         pg.K_w: 0, pg.K_s: 1, pg.K_a: 2, pg.K_d: 3}
 

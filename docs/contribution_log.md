@@ -107,6 +107,8 @@ result. The owners should check them:
   A call from code can therefore no longer overwrite a committed policy.
 - `evaluate.py` (Mostafa Waleed): the default output folder is now found from the script's location, so the
   comparison script finds it from any working directory.
+- `gridworld/renderer.py` (Mostafa Waleed): the app's condition button uses the report's names (Different starts,
+  Movement dynamics, Reward schedule).
 
 ### Fatemah Fathy (fatemahfathy): setup, Q-Learning, README, report
 
