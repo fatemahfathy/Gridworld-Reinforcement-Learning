@@ -1,0 +1,70 @@
+[
+  {
+    "algorithm": "q_learning",
+    "condition": "starting_states",
+    "pattern": "oscillating between two cells",
+    "training_seed": 0,
+    "episode": 16,
+    "start": [
+      1,
+      4,
+      7
+    ],
+    "return": -95.0,
+    "steps": 100,
+    "cores_left": 2,
+    "slips": 0,
+    "first_actions": "UDUDUDUDUDUDUDUD"
+  },
+  {
+    "algorithm": "q_learning",
+    "condition": "starting_states",
+    "pattern": "stuck against a wall",
+    "training_seed": 0,
+    "episode": 17,
+    "start": [
+      0,
+      5,
+      7
+    ],
+    "return": -600.0,
+    "steps": 100,
+    "cores_left": 3,
+    "slips": 0,
+    "first_actions": "UUUUUUUUUUUUUUUU"
+  },
+  {
+    "algorithm": "reinforce",
+    "condition": "starting_states",
+    "pattern": "wandering",
+    "training_seed": 0,
+    "episode": 17,
+    "start": [
+      0,
+      5,
+      7
+    ],
+    "return": -265.0,
+    "steps": 100,
+    "cores_left": 1,
+    "slips": 0,
+    "first_actions": "RDLUDRRULDLUDRLD"
+  },
+  {
+    "algorithm": "reinforce",
+    "condition": "transition_change",
+    "pattern": "wandering",
+    "training_seed": 0,
+    "episode": 87,
+    "start": [
+      0,
+      0,
+      7
+    ],
+    "return": -300.0,
+    "steps": 100,
+    "cores_left": 0,
+    "slips": 31,
+    "first_actions": "DDDDDRRRRRURRDLL"
+  }
+]

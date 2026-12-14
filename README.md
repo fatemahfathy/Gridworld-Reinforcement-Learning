@@ -3,6 +3,13 @@
 A Python tabular reinforcement-learning project comparing Value Iteration,
 Q-Learning and REINFORCE in a shared 6×6 Treasure Hunt Gridworld.
 
+![The three trained agents playing the original game, then a held-out start in the top-right pocket](docs/demo.gif)
+
+*The three frozen policies in the app. First the original game, where all
+three reach the exit. Then a held-out start at (1,5), where only Value
+Iteration escapes. Recorded with the app's own drawing code by
+`python -m examples.record_demo`.*
+
 ## Environment
 
 The environment is a 6×6 board with walls, three optional energy cores and
@@ -47,6 +54,23 @@ python main.py
 python -m unittest discover -s tests -v
 python -m examples.check_integration
 ```
+
+## Run Value Iteration
+
+The Value Iteration planner is in `agents/value_iteration.py`. It plans on the
+original environment's transition model with seeds 0–4 (the seed only breaks
+ties between equally good actions), exports one deterministic policy per seed,
+and writes the Bellman residual per sweep as its training log.
+
+```bash
+python -m agents.value_iteration
+```
+
+Use `--help` for the options (`--gamma`, `--theta`, `--seeds`, `--no-save`,
+`--no-plot`). Policies are saved under `policies/value_iteration/`, logs under
+`training_logs/value_iteration/`, and its tables and figures under
+`results/value_iteration/`. Details are in
+[docs/value_iteration.md](docs/value_iteration.md).
 
 ## Train Q-Learning
 
@@ -110,6 +134,34 @@ Do not interpret the random smoke test as an algorithm comparison. Final
 performance numbers and plots belong in the report only after all trained
 policies have been generated.
 
+To turn the evaluation into the report's tables and figures, run:
+
+```bash
+python -m experiments.compare
+```
+
+This writes the following to `results/comparison/`:
+
+- mean ± SD and 95% confidence intervals across seeds;
+- the change from the original condition and the ranking per condition;
+- training cost and convergence;
+- an exact model-based cross-check of every policy;
+- a summary of every failed episode;
+- the convergence and robustness figures.
+
+Add `--time-training` to re-time all three trainers on one machine. This
+writes `results/comparison/training_time.csv`.
+
+| Condition | Value Iteration | Q-Learning | REINFORCE |
+| --- | --- | --- | --- |
+| Original: mean return, success | 13.99, 100% | 13.99, 100% | 10.73, 100% |
+| Different starts | 17.01, 100% | −103.98, 74.8% | −56.86, 84.2% |
+| Slippery movement | −1.44, 100% | −1.77, 100% | −13.05, 99.0% |
+| Smaller core reward | 11.49, 100% | 11.49, 100% | 8.23, 100% |
+
+Each cell is the mean over 5 training seeds × 100 frozen-policy episodes. The
+full analysis is in [docs/report.md](docs/report.md).
+
 ## Team responsibilities
 
 | Team member | Responsibility |
@@ -147,6 +199,14 @@ GRIDWORLD.md
 
 ## Report
 
-The report outline and the sections requiring measured results are in
-[docs/report.md](docs/report.md). Final numerical comparisons are intentionally
-left pending until all team policies exist; no benchmark results are fabricated.
+The report is [docs/report.md](docs/report.md), also as a printable
+[PDF](docs/report.pdf). Every number in it comes from the committed files in
+`results/`. The team contribution log is
+[docs/contribution_log.md](docs/contribution_log.md).
+
+For the presentation:
+
+- Slides: [docs/presentation.pptx](docs/presentation.pptx). Each slide names
+  its presenter and has speaker notes.
+- Brief check: [docs/requirements_checklist.md](docs/requirements_checklist.md)
+  maps every item of the brief to where the project meets it.

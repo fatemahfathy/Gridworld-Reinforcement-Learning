@@ -4,12 +4,14 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
+# The training map comes first; the other three are the held-out test conditions.
 VARIANTS = ("original", "starting_states", "transition_change", "reward_change")
 Cell = tuple[int, int]
 
 
 @dataclass(frozen=True)
 class Config:
+    """Every setting of one scenario: map layout, start rule, slip probability, rewards, step limit."""
     size: int
     walls: tuple[Cell, ...]
     collectibles: tuple[Cell, ...]
@@ -24,6 +26,7 @@ class Config:
     max_steps: int
 
     def start_cells(self) -> tuple[Cell, ...]:
+        """The three fixed starts, or every free cell when starts are uniform (starting_states)."""
         if self.start_distribution == "predefined":
             return self.starts
         blocked = {*self.walls, *self.collectibles, self.goal}
@@ -36,6 +39,7 @@ def read_config(config: str | Path | Config = "original") -> Config:
         return config
     path = CONFIG_DIR / f"{config}.json" if config in VARIANTS else Path(config)
     data = json.loads(path.read_text(encoding="utf-8"))
+    # A variant file lists only the settings it changes and inherits the rest from original.json.
     if "base" in data:
         base_name = data.pop("base")
         if base_name != "original":
