@@ -41,6 +41,19 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(ranks[("original", "reinforce")], 3)
 
 
+    def test_pairwise_differences_are_paired_by_seed(self):
+        returns = {"value_iteration": [14, 14, 14, 14, 14], "q_learning": [13, 12, 13, 12, 13],
+                   "reinforce": [14, 14, 14, 14, 14]}
+        episodes = {(a, c, s): [{"return": returns[a][s]}]
+                    for a in compare.ALGORITHMS for c in compare.CONDITIONS for s in range(5)}
+        rows = {(r["condition"], r["method"], r["minus"]): r for r in compare.pairwise_rows(episodes, range(5))}
+        ahead = rows[("original", "value_iteration", "q_learning")]
+        self.assertAlmostEqual(ahead["return_difference"], 1.4)
+        self.assertTrue(ahead["interval_excludes_zero"])
+        tie = rows[("original", "value_iteration", "reinforce")]
+        self.assertEqual((tie["return_difference"], tie["interval_excludes_zero"]), (0.0, False))
+
+
 class FailurePatternTests(unittest.TestCase):
     def test_pushing_into_a_wall(self):
         trajectory = [step((0, 3, 7), 0, (0, 3, 7), -6)] * 25

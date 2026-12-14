@@ -137,7 +137,9 @@ def main():
     if not args.demo_random and (len(args.seeds) < 5 or args.episodes < 100):
         parser.error("The bonus protocol requires at least 5 seeds and 100 episodes.")
     try:
-        output = args.out or Path("results/random_demo" if args.demo_random else "results/robustness")
+        # Default output sits next to this script, so compare.py finds it from any working directory.
+        output = args.out or (Path(__file__).resolve().parent / "results"
+                              / ("random_demo" if args.demo_random else "robustness"))
         count = run(args.seeds, args.episodes, args.evaluation_seed, output,
                     args.demo_random, make_plot=not args.no_plot)
     except (FileNotFoundError, ValueError) as error:

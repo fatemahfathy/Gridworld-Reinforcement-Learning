@@ -17,6 +17,8 @@ Outputs go to ``results/comparison/``:
   each seed's 100-episode average, with the SD across seeds, a 95% t-interval, and the paired
   change from the original condition
 * ``rankings.csv``: rank of each method per condition (by mean return, then success)
+* ``method_differences.csv``: paired difference in mean return between every two methods per
+  condition, with a 95% t-interval across seeds (tells a real rank change from a tie)
 * ``training_table.csv``: training budget, logged and re-measured time, final training return
   and a convergence point, per algorithm
 * ``failure_summary.csv`` and ``failure_examples.json``: what the failed episodes did
@@ -46,8 +48,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ALGORITHMS = ("value_iteration", "q_learning", "reinforce")
 CONDITIONS = ("original", "starting_states", "transition_change", "reward_change")
 NAMES = {"value_iteration": "Value Iteration", "q_learning": "Q-Learning", "reinforce": "REINFORCE"}
-CONDITION_NAMES = {"original": "Original", "starting_states": "Random starts",
-                   "transition_change": "Slippery moves", "reward_change": "Core reward 2.5"}
+CONDITION_NAMES = {"original": "Original", "starting_states": "Different starts",
+                   "transition_change": "Movement dynamics", "reward_change": "Reward schedule"}
 # Categorical slots 1-3 of the validated palette (blue, orange, aqua), in fixed order.
 COLORS = {"value_iteration": "#257de0", "q_learning": "#f47230", "reinforce": "#00b894"}
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -164,6 +166,26 @@ def ranking_rows(table: list) -> list:
             better = sum(1 for other in key.values() if other > key[r["algorithm"]])
             rows.append({"condition": condition, "algorithm": r["algorithm"], "rank": better + 1,
                          "mean_return": r["mean_return"], "success_rate": r["success_rate"]})
+    return rows
+
+
+def pairwise_rows(episodes: dict, seeds: Sequence[int]) -> list:
+    """Paired difference in mean return between two methods, per condition.
+
+    The methods share training seeds and evaluation episodes, so the per-seed differences are
+    paired. A 95% interval that excludes 0 means the rank order between the two is not a tie.
+    """
+    per_seed = {key: mean(e["return"] for e in rows) for key, rows in episodes.items()}
+    rows = []
+    for condition in CONDITIONS:
+        for index, first in enumerate(ALGORITHMS):
+            for second in ALGORITHMS[index + 1:]:
+                diff = describe([per_seed[(first, condition, s)] - per_seed[(second, condition, s)]
+                                 for s in seeds])
+                rows.append({"condition": condition, "method": first, "minus": second,
+                             "return_difference": diff["mean"], "ci95_low": diff["low"],
+                             "ci95_high": diff["high"],
+                             "interval_excludes_zero": not diff["low"] <= 0 <= diff["high"]})
     return rows
 
 
@@ -372,7 +394,7 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_convergence(seeds: Sequence[int], vi_curve: list, optimum: float, path: Path,
+def plot_convergence(seeds: Sequence[int], vi_curves: list, optimum: float, path: Path,
                      root: Path = ROOT) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -414,20 +436,25 @@ def plot_convergence(seeds: Sequence[int], vi_curve: list, optimum: float, path:
     zoom.set_title("Zoom: episodes 5,000 to 10,000", loc="left", fontsize=8.5, color=MUTED)
     zoom.tick_params(labelsize=8)
 
-    sweeps = np.arange(1, len(vi_curve) + 1)
-    plan.plot(sweeps, vi_curve, color=COLORS["value_iteration"], linewidth=2, marker="o",
-              markersize=5, label=NAMES["value_iteration"])
-    first_optimal = int(np.flatnonzero(np.isclose(vi_curve, optimum))[0]) + 1
-    plan.annotate(f"{optimum:.1f} from sweep {first_optimal}", (first_optimal, optimum), xytext=(-6, -16),
+    # One line per seed: the seed only breaks ties, so the curves differ in the early sweeps.
+    sweeps = np.arange(1, len(vi_curves[0]) + 1)
+    settled = []
+    for index, curve in enumerate(vi_curves):
+        plan.plot(sweeps, curve, color=COLORS["value_iteration"], linewidth=1.3, alpha=0.75, marker="o",
+                  markersize=3.5, label="One line per seed" if index == 0 else None)
+        off = np.flatnonzero(~np.isclose(curve, optimum))
+        settled.append(int(off[-1]) + 2 if off.size else 1)  # first sweep from which it stays optimal
+    span = f"{min(settled)}" if min(settled) == max(settled) else f"{min(settled)}\u2013{max(settled)}"
+    plan.annotate(f"{optimum:.1f} from sweep {span}", (max(settled), optimum), xytext=(-6, -16),
                   textcoords="offset points", color=TEXT, fontsize=9)
     plan.set_xticks(sweeps[::2])
-    plan.set_xlim(0.5, len(vi_curve) + 0.5)
+    plan.set_xlim(0.5, len(sweeps) + 0.5)
     plan.set_xlabel("Value Iteration sweep", color=TEXT)
     plan.set_title("Value Iteration: greedy policy's expected return", loc="left", fontsize=10, color=TEXT)
     plan.legend(loc="lower right", frameon=False, fontsize=9, labelcolor=TEXT)
     fig.text(0.01, -0.06, "Q-Learning curves include epsilon-greedy exploration (epsilon decays to 0.05); "
              "REINFORCE curves sample its stochastic policy. 5 seeds per method.\nValue Iteration needs no "
-             "episodes: each sweep updates all 224 states from the model, and every seed gives the same curve.",
+             "episodes: each sweep updates all 224 states from the model. The seed only breaks ties, so early sweeps differ by seed.",
              fontsize=8, color=MUTED)
     fig.savefig(path, dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -461,7 +488,7 @@ def plot_robustness(table: list, path: Path) -> None:
                     # Inside the bar: below the lower whisker for success, near zero for return.
                     # Return labels are staggered so neighbouring bars' labels do not touch.
                     y, text = ((bottom - 2, f"{value:.1f}") if key == "success"
-                               else (-5 - 13 * max(offset - 1, 0), f"{value:.1f}"))
+                               else (-9 - 14 * max(offset - 1, 0), f"{value:.1f}".replace("-", "\u2212")))
                     ax.text(position, y, text, ha="center", va="top", fontsize=8, color=TEXT)
         ax.set_xticks(x, [CONDITION_NAMES[c].replace(" ", "\n", 1) for c in CONDITIONS], color=TEXT)
         ax.axhline(0, color=MUTED, linewidth=0.8)
@@ -486,7 +513,8 @@ def _pm(centre: float, spread: float, digits: int = 2) -> str:
     return f"{centre:.{digits}f} ± {spread:.{digits}f}"
 
 
-def markdown_tables(table: list, ranking: list, training: list, failures: list, exact: list) -> str:
+def markdown_tables(table: list, ranking: list, training: list, failures: list, exact: list,
+                    differences: Optional[list] = None) -> str:
     lines = ["<!-- Generated by `python -m experiments.compare`; do not edit by hand. -->", "",
              "### Robustness (mean ± SD across 5 training seeds; 95% CI in brackets)", "",
              "| Method | Condition | Mean return | 95% CI | Success rate | Mean steps | Cores | "
@@ -507,6 +535,13 @@ def markdown_tables(table: list, ranking: list, training: list, failures: list, 
     for condition in CONDITIONS:
         ranks = {r["algorithm"]: r["rank"] for r in ranking if r["condition"] == condition}
         lines.append(f"| {CONDITION_NAMES[condition]} | " + " | ".join(str(ranks[a]) for a in ALGORITHMS) + " |")
+    if differences:
+        lines += ["", "### Paired difference in mean return between methods (95% CI across seeds)", "",
+                  "| Condition | Difference | Mean [95% CI] | Interval excludes 0 |", "|---|---|---|---|"]
+        for r in differences:
+            lines.append(f"| {CONDITION_NAMES[r['condition']]} | {NAMES[r['method']]} − {NAMES[r['minus']]} | "
+                         f"{r['return_difference']:+.2f} [{r['ci95_low']:+.2f}, {r['ci95_high']:+.2f}] | "
+                         f"{'yes' if r['interval_excludes_zero'] else 'no'} |")
     lines += ["", "### Training cost and convergence (original map, 5 seeds)", "",
               "| Method | Budget | Time per seed, re-measured here (s) | Time per seed, as logged (s) | "
               "Final training return | First 50-episode block ≥ 0 | First block ≥ 10 (range) |",
@@ -558,8 +593,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("results/robustness was produced with --demo-random; run `python evaluate.py` first.")
     seeds = protocol["training_seeds"]
 
-    table = robustness_rows(load_episodes(args.robustness / "episodes.csv"), seeds)
+    episodes = load_episodes(args.robustness / "episodes.csv")
+    table = robustness_rows(episodes, seeds)
     ranking = ranking_rows(table)
+    differences = pairwise_rows(episodes, seeds)
     failures, examples = failure_tables(args.robustness / "failures.jsonl")
 
     timing = None
@@ -578,19 +615,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     write_csv(args.out / "exact_table.csv", exact)
     write_csv(args.out / "robustness_table.csv", table)
     write_csv(args.out / "rankings.csv", ranking)
+    write_csv(args.out / "method_differences.csv", differences)
     write_csv(args.out / "training_table.csv", training)
     write_csv(args.out / "failure_summary.csv", failures)
     (args.out / "failure_examples.json").write_text(json.dumps(examples, indent=2), encoding="utf-8")
-    (args.out / "tables.md").write_text(markdown_tables(table, ranking, training, failures, exact), encoding="utf-8")
+    (args.out / "tables.md").write_text(markdown_tables(table, ranking, training, failures, exact, differences),
+                                         encoding="utf-8")
 
     # The Value Iteration curve is recomputed (milliseconds): its log stores residuals only.
     from agents.value_iteration import ValueIterationAgent
     from gridworld import Gridworld
     env = Gridworld("original")
     starts = [(*cell, env.full_mask) for cell in env.config.start_cells()]
-    vi_result = ValueIterationAgent(env, seed=seeds[0]).train(track_starts=starts, horizon=env.config.max_steps)
+    vi_curves = [ValueIterationAgent(env, seed=seed).train(track_starts=starts, horizon=env.config.max_steps)
+                 .greedy_returns for seed in seeds]
     env.close()
-    plot_convergence(seeds, vi_result.greedy_returns, vi_result.greedy_returns[-1], args.out / "convergence.png")
+    plot_convergence(seeds, vi_curves, vi_curves[0][-1], args.out / "convergence.png")
     plot_robustness(table, args.out / "robustness.png")
 
     for r in table:

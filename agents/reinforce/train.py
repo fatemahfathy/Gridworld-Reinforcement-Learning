@@ -98,9 +98,9 @@ def train(seed: int, episodes: int = 10_000, learning_rate: float = 0.01,
             record_progress("reinforce", seed, episode, metric["cores_collected"],
                             metric["elapsed_seconds"], "cores_collected")
 
-    probabilities = softmax(logits)
-    Policy(env, probabilities).save(policy_path("reinforce", seed))
-    return probabilities, metrics
+    # train() never writes the policy file: main() saves it, so a call from code cannot
+    # overwrite a committed policy by accident.
+    return softmax(logits), metrics
 
 
 def main() -> None:
@@ -111,7 +111,8 @@ def main() -> None:
     parser.add_argument("--gamma", type=float, default=0.99)
     args = parser.parse_args()
     for seed in args.seeds:
-        _, metrics = train(seed, args.episodes, args.learning_rate, args.gamma)
+        probabilities, metrics = train(seed, args.episodes, args.learning_rate, args.gamma)
+        Policy(Gridworld("original"), probabilities).save(policy_path("reinforce", seed))
         recent = metrics[-min(100, len(metrics)):]
         print(f"seed={seed} episodes={len(metrics)} "
               f"recent_return={np.mean([item['return'] for item in recent]):.2f} "

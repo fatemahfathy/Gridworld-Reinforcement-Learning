@@ -60,7 +60,7 @@ f, res = scene("original", 0, "Original game (training seed 0)",
                "All three frozen policies start from the same cell. Here all three take the optimal 11-step route via one core.", 260)
 all_frames += f; print(res)
 f, res = scene("starting_states", 3, "Held-out test: different starting positions (seed 3)",
-               "Start (1,5) is in the top-right pocket that training never reached. Only Value Iteration escapes.", 70)
+               "Start (1,5) is in the top-right pocket that training barely explored. Only Value Iteration escapes.", 70)
 all_frames += f; print(res)
 images = [im.quantize(colors=64, method=Image.Quantize.MEDIANCUT) for im, _ in all_frames]
 images[0].save(out, save_all=True, append_images=images[1:], duration=[d for _, d in all_frames], loop=0, optimize=True)

@@ -5,26 +5,43 @@
 | Method | Condition | Mean return | 95% CI | Success rate | Mean steps | Cores | Δ return vs original [95% CI] | Δ success |
 |---|---|---|---|---|---|---|---|---|
 | Value Iteration | Original | 13.99 ± 0.07 | [13.91, 14.08] | 100.0% ± 0.0 | 11.0 | 1.00 | — | — |
-| Value Iteration | Random starts | 17.01 ± 0.18 | [16.79, 17.23] | 100.0% ± 0.0 | 7.6 | 0.93 | +3.02 [+2.84, +3.20] | +0.0 pp |
-| Value Iteration | Slippery moves | -1.44 ± 0.86 | [-2.51, -0.38] | 100.0% ± 0.0 | 17.2 | 0.99 | -15.44 [-16.55, -14.32] | +0.0 pp |
-| Value Iteration | Core reward 2.5 | 11.49 ± 0.07 | [11.41, 11.58] | 100.0% ± 0.0 | 11.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
+| Value Iteration | Different starts | 17.01 ± 0.18 | [16.79, 17.23] | 100.0% ± 0.0 | 7.6 | 0.93 | +3.02 [+2.84, +3.20] | +0.0 pp |
+| Value Iteration | Movement dynamics | -1.44 ± 0.86 | [-2.51, -0.38] | 100.0% ± 0.0 | 17.2 | 0.99 | -15.44 [-16.55, -14.32] | +0.0 pp |
+| Value Iteration | Reward schedule | 11.49 ± 0.07 | [11.41, 11.58] | 100.0% ± 0.0 | 11.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
 | Q-Learning | Original | 13.99 ± 0.07 | [13.91, 14.08] | 100.0% ± 0.0 | 11.0 | 1.00 | — | — |
-| Q-Learning | Random starts | -103.98 ± 38.23 | [-151.44, -56.51] | 74.8% ± 2.7 | 30.7 | 0.69 | -117.97 [-165.46, -70.48] | -25.2 pp |
-| Q-Learning | Slippery moves | -1.77 ± 0.90 | [-2.89, -0.65] | 100.0% ± 0.0 | 17.5 | 1.00 | -15.76 [-16.91, -14.61] | +0.0 pp |
-| Q-Learning | Core reward 2.5 | 11.49 ± 0.07 | [11.41, 11.58] | 100.0% ± 0.0 | 11.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
+| Q-Learning | Different starts | -103.98 ± 38.23 | [-151.44, -56.51] | 74.8% ± 2.7 | 30.7 | 0.69 | -117.97 [-165.46, -70.48] | -25.2 pp |
+| Q-Learning | Movement dynamics | -1.77 ± 0.90 | [-2.89, -0.65] | 100.0% ± 0.0 | 17.5 | 1.00 | -15.76 [-16.91, -14.61] | +0.0 pp |
+| Q-Learning | Reward schedule | 11.49 ± 0.07 | [11.41, 11.58] | 100.0% ± 0.0 | 11.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
 | REINFORCE | Original | 10.73 ± 1.38 | [9.02, 12.45] | 100.0% ± 0.0 | 13.0 | 1.00 | — | — |
-| REINFORCE | Random starts | -56.86 ± 5.53 | [-63.72, -49.99] | 84.2% ± 1.9 | 31.0 | 0.95 | -67.59 [-74.23, -60.95] | -15.8 pp |
-| REINFORCE | Slippery moves | -13.05 ± 3.00 | [-16.78, -9.32] | 99.0% ± 0.7 | 21.7 | 1.00 | -23.78 [-26.94, -20.62] | -1.0 pp |
-| REINFORCE | Core reward 2.5 | 8.23 ± 1.38 | [6.52, 9.95] | 100.0% ± 0.0 | 13.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
+| REINFORCE | Different starts | -56.86 ± 5.53 | [-63.72, -49.99] | 84.2% ± 1.9 | 31.0 | 0.95 | -67.59 [-74.23, -60.95] | -15.8 pp |
+| REINFORCE | Movement dynamics | -13.05 ± 3.00 | [-16.78, -9.32] | 99.0% ± 0.7 | 21.7 | 1.00 | -23.78 [-26.94, -20.62] | -1.0 pp |
+| REINFORCE | Reward schedule | 8.23 ± 1.38 | [6.52, 9.95] | 100.0% ± 0.0 | 13.0 | 1.00 | -2.50 [-2.50, -2.50] | +0.0 pp |
 
 ### Ranking per condition (1 = best; mean return, then success rate)
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 |---|---|---|---|
 | Original | 1 | 1 | 3 |
-| Random starts | 1 | 3 | 2 |
-| Slippery moves | 1 | 2 | 3 |
-| Core reward 2.5 | 1 | 1 | 3 |
+| Different starts | 1 | 3 | 2 |
+| Movement dynamics | 1 | 2 | 3 |
+| Reward schedule | 1 | 1 | 3 |
+
+### Paired difference in mean return between methods (95% CI across seeds)
+
+| Condition | Difference | Mean [95% CI] | Interval excludes 0 |
+|---|---|---|---|
+| Original | Value Iteration − Q-Learning | +0.00 [+0.00, +0.00] | no |
+| Original | Value Iteration − REINFORCE | +3.26 [+1.46, +5.06] | yes |
+| Original | Q-Learning − REINFORCE | +3.26 [+1.46, +5.06] | yes |
+| Different starts | Value Iteration − Q-Learning | +120.99 [+73.47, +168.51] | yes |
+| Different starts | Value Iteration − REINFORCE | +73.87 [+66.86, +80.89] | yes |
+| Different starts | Q-Learning − REINFORCE | -47.12 [-89.96, -4.27] | yes |
+| Movement dynamics | Value Iteration − Q-Learning | +0.32 [-0.21, +0.86] | no |
+| Movement dynamics | Value Iteration − REINFORCE | +11.60 [+8.39, +14.82] | yes |
+| Movement dynamics | Q-Learning − REINFORCE | +11.28 [+7.74, +14.82] | yes |
+| Reward schedule | Value Iteration − Q-Learning | +0.00 [+0.00, +0.00] | no |
+| Reward schedule | Value Iteration − REINFORCE | +3.26 [+1.46, +5.06] | yes |
+| Reward schedule | Q-Learning − REINFORCE | +3.26 [+1.46, +5.06] | yes |
 
 ### Training cost and convergence (original map, 5 seeds)
 
@@ -39,22 +56,22 @@
 | Method | Condition | Expected return | 95% CI | Success probability | Sampled mean return (above) |
 |---|---|---|---|---|---|
 | Value Iteration | Original | 14.00 ± 0.00 | [14.00, 14.00] | 100.0% ± 0.0 | 13.99 |
-| Value Iteration | Random starts | 17.00 ± 0.00 | [17.00, 17.00] | 100.0% ± 0.0 | 17.01 |
-| Value Iteration | Slippery moves | -0.59 ± 0.34 | [-1.01, -0.16] | 100.0% ± 0.0 | -1.44 |
-| Value Iteration | Core reward 2.5 | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
+| Value Iteration | Different starts | 17.00 ± 0.00 | [17.00, 17.00] | 100.0% ± 0.0 | 17.01 |
+| Value Iteration | Movement dynamics | -0.59 ± 0.34 | [-1.01, -0.16] | 100.0% ± 0.0 | -1.44 |
+| Value Iteration | Reward schedule | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
 | Q-Learning | Original | 14.00 ± 0.00 | [14.00, 14.00] | 100.0% ± 0.0 | 13.99 |
-| Q-Learning | Random starts | -106.02 ± 32.98 | [-146.96, -65.08] | 75.8% ± 1.9 | -103.98 |
-| Q-Learning | Slippery moves | -1.02 ± 0.08 | [-1.12, -0.91] | 100.0% ± 0.0 | -1.77 |
-| Q-Learning | Core reward 2.5 | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
+| Q-Learning | Different starts | -106.02 ± 32.98 | [-146.96, -65.08] | 75.8% ± 1.9 | -103.98 |
+| Q-Learning | Movement dynamics | -1.02 ± 0.08 | [-1.12, -0.91] | 100.0% ± 0.0 | -1.77 |
+| Q-Learning | Reward schedule | 11.50 ± 0.00 | [11.50, 11.50] | 100.0% ± 0.0 | 11.49 |
 | REINFORCE | Original | 10.80 ± 1.01 | [9.55, 12.05] | 100.0% ± 0.0 | 10.73 |
-| REINFORCE | Random starts | -58.05 ± 2.58 | [-61.26, -54.84] | 83.0% ± 0.5 | -56.86 |
-| REINFORCE | Slippery moves | -10.09 ± 2.07 | [-12.66, -7.52] | 99.8% ± 0.1 | -13.05 |
-| REINFORCE | Core reward 2.5 | 8.30 ± 1.01 | [7.05, 9.55] | 100.0% ± 0.0 | 8.23 |
+| REINFORCE | Different starts | -58.05 ± 2.58 | [-61.26, -54.84] | 83.0% ± 0.5 | -56.86 |
+| REINFORCE | Movement dynamics | -10.09 ± 2.07 | [-12.66, -7.52] | 99.8% ± 0.1 | -13.05 |
+| REINFORCE | Reward schedule | 8.30 ± 1.01 | [7.05, 9.55] | 100.0% ± 0.0 | 8.23 |
 
 ### Failed evaluation episodes
 
 | Method | Condition | Failures | Timed out | Mean return | What the agent was doing | Most common start cells |
 |---|---|---|---|---|---|---|
-| Q-Learning | Random starts | 126 / 500 | 126 | -460.2 | stuck against a wall: 93; oscillating between two cells: 33 | (1, 4): 33; (1, 3): 22; (0, 5): 20; (1, 5): 20; (0, 2): 16; (0, 3): 15 |
-| REINFORCE | Random starts | 79 / 500 | 79 | -273.2 | wandering: 79 | (0, 5): 15; (1, 4): 15; (1, 3): 12; (1, 5): 11; (0, 2): 9; (0, 3): 7 |
-| REINFORCE | Slippery moves | 5 / 500 | 5 | -251.0 | wandering: 5 | (1, 0): 3; (0, 0): 1; (2, 0): 1 |
+| Q-Learning | Different starts | 126 / 500 | 126 | -460.2 | stuck against a wall: 93; oscillating between two cells: 33 | (1, 4): 33; (1, 3): 22; (0, 5): 20; (1, 5): 20; (0, 2): 16; (0, 3): 15 |
+| REINFORCE | Different starts | 79 / 500 | 79 | -273.2 | wandering: 79 | (0, 5): 15; (1, 4): 15; (1, 3): 12; (1, 5): 11; (0, 2): 9; (0, 3): 7 |
+| REINFORCE | Movement dynamics | 5 / 500 | 5 | -251.0 | wandering: 5 | (1, 0): 3; (0, 0): 1; (2, 0): 1 |

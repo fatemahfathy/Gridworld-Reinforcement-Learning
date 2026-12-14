@@ -1,15 +1,18 @@
 # Contribution log
 
-This log is the evidence for Section 7 of the report. Every entry can be checked in the repository's git history
-(`git log --author=<name>`) or on GitHub (issues and pull requests). Each member should read their own section
-and correct anything that is wrong or missing.
+This log is the evidence for Section 7 of the report. Every entry can be checked on GitHub (issues and pull
+requests) or in the repository's history with `git show <commit>`. The git author name does not always match the
+member: Wessam's commits are authored "Claude" and commit `87536d5` is authored "unknown". The notes under each
+member explain this, and the pull request that carries each commit shows who opened it.
+
+The team has four members. The brief asks for five; the instructor knows the team is four.
 
 ## Summary
 
 | Member | GitHub | Issues owned | Pull requests | Main files |
 | --- | --- | --- | --- | --- |
-| Mostafa Waleed | kassabbb1 | #1, #3, #4, #5, #9; shares #10 | #12 (merged); approved #15 | `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `examples/check_integration.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, `docs/test-report.md`, `tests/test_gridworld.py`, `tests/test_evaluation.py`, `tests/test_app.py` |
-| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 (merged); the comparison and report PR | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
+| Mostafa Waleed | kassabbb1 | #1, #3, #4, #5, #9; shares #10 | #12 (merged); approved #15; merged #18 | `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `examples/check_integration.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, `docs/test-report.md`, `tests/test_gridworld.py`, `tests/test_evaluation.py`, `tests/test_app.py` |
+| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 and #18 (merged); #19 (open) | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
 | Fatemah Fathy | fatemahfathy | #2, #7, #11; shares #10 | #15 and #17 (merged); merged #12, #13, #15, #16, #17 | Repository setup, `requirements.txt`, package `__init__.py` files, `agents/q_learning.py`, `tests/test_q_learning.py`, `README.md`, `docs/report.md`, Q-Learning policies and logs, `results/robustness/` |
 | Nourhan Mostafa | NorhannMostafaa1 | #8; shares #10 | #14 and #16 (merged) | `agents/reinforce/`, `tests/test_reinforce.py`, REINFORCE policies and logs, the REINFORCE training chart in `gridworld/renderer.py` |
 
@@ -23,6 +26,8 @@ and correct anything that is wrong or missing.
 | #15 | Implement Q-Learning Agent (approved by kassabbb1) | fatemahfathy | fatemahfathy | 2026-12-13 |
 | #16 | Fix REINFORCE training fairness and progress chart | NorhannMostafaa1 | fatemahfathy | 2026-12-13 |
 | #17 | Add Q-Learning outputs, evaluation results and report | fatemahfathy | fatemahfathy | 2026-12-13 |
+| #18 | Complete the agent comparison and the report | WessamElhaddad | kassabbb1 | 2026-12-14 |
+| #19 | Fix every issue from the final audit against the brief | WessamElhaddad | (open) | — |
 
 ## Commits by member
 
@@ -66,15 +71,23 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `c54ec5e` | 2026-12-13 | Add a discussion guide so every member can explain the project |
 | `9ed2fd6` | 2026-12-13 | Add a recorded demo of the three agents playing |
 | `c4e020f` | 2026-12-13 | Add the team presentation |
-| (this commit) | 2026-12-13 | Remove the discussion guide from the repository |
+| `eda8318` | 2026-12-13 | Remove the discussion guide from the repository |
+| `d389c41` | 2026-12-13 | Record the presentation commit in the contribution log |
+| `59751c6` | 2026-12-14 | Record the PR #18 merge and the team-size answer |
+| `13e2850` | 2026-12-14 | Fix every issue found in the final audit against the brief (PR #19) |
+
+The last commit, which adds this row, is not listed: a commit cannot record its own hash.
 
 Report sections from this work:
 
 - 2.1–2.3: map, MDP details and assumptions, test conditions
 - 3.1 equations, 3.4, and section 4
 - 5.1 additions, 5.3–5.8
-- 6.2 and 6.4–6.6, the extra limitations, section 7
+- 6.2 and 6.4–6.6, the extra limitations in 6.3, section 7
 - additions to section 8
+
+Where a section is listed for both Fatemah and Wessam, Fatemah wrote the first version and Wessam rewrote or
+extended it in PR #18.
 
 Comments added to teammates' files, with no change to behaviour (brief item 2.4 asks for comments on the
 environment, the algorithm updates and the training and evaluation process). The owners should check them:
@@ -83,6 +96,19 @@ environment, the algorithm updates and the training and evaluation process). The
 - `evaluate.py` (Mostafa Waleed)
 - `agents/q_learning.py` (Fatemah Fathy)
 - `agents/reinforce/train.py` (Nourhan Mostafa)
+
+Small fixes to teammates' files after the final audit, in PR #19. They change no
+result. The owners should check them:
+
+- `agents/q_learning.py` (Fatemah Fathy): each run now starts a fresh training log. Before, a re-run appended to
+  the old log, which doubled it and broke `python -m experiments.compare`. The saved training summary now stores
+  a relative policy path, like the committed files.
+- `agents/reinforce/train.py` (Nourhan Mostafa): `train()` no longer writes the policy file; `main()` saves it.
+  A call from code can therefore no longer overwrite a committed policy.
+- `evaluate.py` (Mostafa Waleed): the default output folder is now found from the script's location, so the
+  comparison script finds it from any working directory.
+- `gridworld/renderer.py` (Mostafa Waleed): the app's condition button uses the report's names (Different starts,
+  Movement dynamics, Reward schedule).
 
 ### Fatemah Fathy (fatemahfathy): setup, Q-Learning, README, report
 
@@ -100,6 +126,9 @@ environment, the algorithm updates and the training and evaluation process). The
 | `0cbd78e` | 2026-12-13 | Add setup method to QLearningTests |
 | `930b898` | 2026-12-13 | Delete APPLYING.md |
 | `87536d5` | 2026-12-13 | Add Q-Learning outputs, evaluation results and report (PR #17) |
+
+The git author on `87536d5` is "unknown", a placeholder name in that computer's git settings. The commit came in
+through Fatemah's PR #17.
 
 Report sections: the first draft and the PR #17 version of sections 1–5.2, 6.1, 6.3 (first paragraph) and 8.
 
@@ -121,4 +150,3 @@ analysis are Wessam's. Each method owner supplied the five frozen policies that 
 - **Wessam.** The Value Iteration code, its tests and documentation, the comparison script and the added report
   sections were written with the AI coding assistant Claude Code, under Wessam's direction and review. This is why
   those commits are authored "Claude".
-- **Other members.** Add a line here if you used AI tools, so the log is complete.
