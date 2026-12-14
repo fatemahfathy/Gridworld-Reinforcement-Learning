@@ -718,12 +718,13 @@ planner covers every state, but only because it is given the model.
 
 | Member | GitHub | Responsibility | Evidence |
 | --- | --- | --- | --- |
-| Mostafa Waleed | kassabbb1 | Environment, transition model, Pygame interface, robustness variants, evaluator (issues #1, #3, #4, #5, #9) | PR #12: `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, environment, evaluation and GUI tests; reviewed PR #15 |
-| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. Comparison PR: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4 and 5.3–5.8, and parts of 6 and 7 |
+| Mostafa Waleed | kassabbb1 | Environment, transition model, Pygame interface, robustness variants, evaluator (issues #1, #3, #4, #5, #9) | PR #12: `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, environment, evaluation and GUI tests; reviewed PR #15; merged PR #18 |
+| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. PR #18: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4 and 5.3–5.8, and parts of 6 and 7 |
 | Fatemah Fathy | fatemahfathy | Repository setup (#2), Q-Learning (#7), README and report (#11); merged PRs #12, #13, #15, #16, #17 | PR #15: `agents/q_learning.py`, `tests/test_q_learning.py`. PR #17: Q-Learning policies, evaluation run, report Sections 1–5.2 and 6.1. Also `README.md` |
 | Nourhan Mostafa | NorhannMostafaa1 | REINFORCE (#8) and its training-progress chart | PRs #14 and #16: `agents/reinforce/train.py`, `tests/test_reinforce.py`, REINFORCE policies and logs |
 
-The comparison (#10) was assigned to all four members. The commit-level log, with evidence, is in
+The team has four members; the brief asks for five, and the instructor knows the team is four. The comparison
+(#10) was assigned to all four members. The commit-level log, with evidence, is in
 [`docs/contribution_log.md`](contribution_log.md).
 
 ## 8. Reproducibility and artifacts

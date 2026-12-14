@@ -1,8 +1,8 @@
 # Requirements checklist
 
 Each item of the AIE322 project brief, with where the project meets it. "Report" means
-[docs/report.md](report.md) (also printed as [docs/report.pdf](report.pdf)). Two items need the team, not code;
-they are listed under **Open items** at the end.
+[docs/report.md](report.md) (also printed as [docs/report.pdf](report.pdf)). One item still needs the team, not
+code: rehearsing the presentation, listed under **Open items** at the end.
 
 ## 1. Design the game environment (3 points)
 
@@ -60,7 +60,7 @@ they are listed under **Open items** at the end.
 
 | Brief item | Status | Evidence |
 | --- | --- | --- |
-| 5.1 A team of five with agreed responsibilities | **Open** | The team has four members (see Open items). Responsibilities are in the README and GitHub issues #1–#11 |
+| 5.1 A team of five with agreed responsibilities | Four members; the instructor knows | Responsibilities are in the README and GitHub issues #1–#11 |
 | 5.2 Contribution log with each member's tasks and evidence | Met | [docs/contribution_log.md](contribution_log.md): issues, pull requests and commits per member |
 | 5.3 Every member can explain the project and their own part | Prepared; **team action** | `docs/presentation.pptx` gives every member slides with speaker notes. Each member still has to rehearse |
 
@@ -93,9 +93,7 @@ they are listed under **Open items** at the end.
 
 ## Open items
 
-1. **Team size.** The brief asks for five members and the team has four. Ask the instructor whether four is
-   accepted, and say so in the submission if it was agreed.
-2. **Presentation.** Every member must be able to explain the whole project and their own part. Rehearse with
+1. **Presentation.** Every member must be able to explain the whole project and their own part. Rehearse with
    `docs/presentation.pptx` and its speaker notes. Each member should also add how they used AI tools, if at all,
    to the contribution log.
 
