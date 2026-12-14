@@ -15,7 +15,7 @@ from time import perf_counter
 import numpy as np
 
 from gridworld import Gridworld
-from gridworld.policies import Policy, policy_path, record_progress
+from gridworld.policies import ROOT, Policy, policy_path, record_progress
 
 
 def _epsilon_greedy(q_table: np.ndarray, state_id: int, epsilon: float,
@@ -121,6 +121,8 @@ def train_and_save(
     epsilon_decay: float = 0.9993,
 ) -> dict:
     """Train one seed and export its frozen greedy policy."""
+    # record_progress appends, so start each run with a fresh log; otherwise a re-run doubles the file.
+    (ROOT / "training_logs" / "q_learning" / f"seed_{seed}.csv").unlink(missing_ok=True)
     env = Gridworld("original")
     q_table, history = train(
         env, episodes=episodes, seed=seed, alpha=alpha, gamma=gamma,
@@ -142,7 +144,7 @@ def train_and_save(
         "epsilon_start": epsilon_start,
         "epsilon_min": epsilon_min,
         "epsilon_decay": epsilon_decay,
-        "policy_path": str(destination),
+        "policy_path": destination.relative_to(ROOT).as_posix(),
         "last_training_window": history[-1] if history else None,
     }
     summary_path = destination.with_name(f"seed_{seed}_training.json")

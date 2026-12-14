@@ -41,11 +41,15 @@ Use Python 3.10 or later:
 git clone https://github.com/fatemahfathy/Gridworld-Reinforcement-Learning.git
 cd Gridworld-Reinforcement-Learning
 python -m venv .venv
+# Activate the environment (once per terminal), then install:
 # Windows PowerShell:
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\Activate.ps1
 # macOS/Linux:
-# .venv/bin/python -m pip install -r requirements.txt
+# source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+Every `python` command below assumes the environment is active.
 
 ## Run the application and tests
 
@@ -144,6 +148,7 @@ This writes the following to `results/comparison/`:
 
 - mean ± SD and 95% confidence intervals across seeds;
 - the change from the original condition and the ranking per condition;
+- the paired difference between every two methods, which tells a real rank change from a tie;
 - training cost and convergence;
 - an exact model-based cross-check of every policy;
 - a summary of every failed episode;
@@ -156,8 +161,8 @@ writes `results/comparison/training_time.csv`.
 | --- | --- | --- | --- |
 | Original: mean return, success | 13.99, 100% | 13.99, 100% | 10.73, 100% |
 | Different starts | 17.01, 100% | −103.98, 74.8% | −56.86, 84.2% |
-| Slippery movement | −1.44, 100% | −1.77, 100% | −13.05, 99.0% |
-| Smaller core reward | 11.49, 100% | 11.49, 100% | 8.23, 100% |
+| Movement dynamics | −1.44, 100% | −1.77, 100% | −13.05, 99.0% |
+| Reward schedule | 11.49, 100% | 11.49, 100% | 8.23, 100% |
 
 Each cell is the mean over 5 training seeds × 100 frozen-policy episodes. The
 full analysis is in [docs/report.md](docs/report.md).
@@ -166,10 +171,13 @@ full analysis is in [docs/report.md](docs/report.md).
 
 | Team member | Responsibility |
 | --- | --- |
-| Mostafa Waleed | Environment, visualization, interface and robustness variants |
-| Wessam Elhaddad | Value Iteration |
-| Fatemah Fathy | Q-Learning, README and project report |
-| Nourhan Mostafa | REINFORCE |
+| Mostafa Waleed | Environment, visualization, interface, robustness variants and evaluator |
+| Wessam Elhaddad | Value Iteration, cross-method comparison and the report's analysis sections |
+| Fatemah Fathy | Repository setup, Q-Learning, evaluation run, README and project report |
+| Nourhan Mostafa | REINFORCE and its training-progress chart |
+
+All four share the comparison (issue #10). Evidence for each member is in
+[docs/contribution_log.md](docs/contribution_log.md).
 
 ## Project structure
 

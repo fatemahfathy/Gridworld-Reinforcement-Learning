@@ -128,6 +128,9 @@ The agents train on `original` only. The other configurations in `configs/` are 
 | Modified movement dynamics (`transition_change`) | The intended direction happens with probability 0.75; each of the other three with 1/12 |
 | Modified reward schedule (`reward_change`) | Each core adds +2.5 instead of +5 |
 
+Where space is short, tables and figures use the short names *Different starts*, *Movement dynamics* and
+*Reward schedule*.
+
 ## 3. Algorithms
 
 All three methods use the discount factor γ = 0.99 and the same 224-state table.
@@ -337,14 +340,20 @@ Each value is the mean over 5 training seeds with 100 evaluation episodes each.
 | Modified movement dynamics | −1.44 ± 0.86 | −1.77 ± 0.90 | −13.05 ± 3.00 |
 | Modified reward schedule | 11.49 ± 0.07 | 11.49 ± 0.07 | 8.23 ± 1.38 |
 
-**Table 7.** Success rate (share of episodes that reach the exit within 100 steps).
+**Table 7.** Success rate: the share of episodes that reach the exit within 100 steps (mean ± SD across 5 training seeds, in percentage points).
 
 | Condition | Value Iteration | Q-Learning | REINFORCE |
 | --- | ---: | ---: | ---: |
-| Original | 100% | 100% | 100% |
-| Different starting positions | 100% | 74.8% | 84.2% |
-| Modified movement dynamics | 100% | 100% | 99.0% |
-| Modified reward schedule | 100% | 100% | 100% |
+| Original | 100% ± 0.0 | 100% ± 0.0 | 100% ± 0.0 |
+| Different starting positions | 100% ± 0.0 | 74.8% ± 2.7 | 84.2% ± 1.9 |
+| Modified movement dynamics | 100% ± 0.0 | 100% ± 0.0 | 99.0% ± 0.7 |
+| Modified reward schedule | 100% ± 0.0 | 100% ± 0.0 | 100% ± 0.0 |
+
+The 95% t-intervals across seeds (`results/comparison/robustness_table.csv`) are [71.5%, 78.1%] for Q-Learning
+with different starts, [81.8%, 86.6%] for REINFORCE with different starts, and [98.1%, 99.9%] for REINFORCE under
+modified dynamics. Where every seed scores 100%, the across-seed interval has zero width. Pooling the 500
+episodes instead, 0 failures in 500 bounds the failure rate below $1 - 0.025^{1/500} \approx 0.74\%$ (95%
+Clopper–Pearson).
 
 **Table 8.** Average episode length in steps.
 
@@ -397,9 +406,16 @@ Ranking per condition (1 = best by mean return, then success rate; equal scores 
 **Value Iteration is the most robust method.** It is the only one with 100% success in every condition, and it
 ranks first in each.
 
-**The ranking changes only with different starting positions.** There, Q-Learning falls from tied first to last
-and REINFORCE moves up to second. Under modified dynamics, the intervals for Value Iteration and Q-Learning
-overlap, so those two are statistically tied.
+**The ranking changes in two of the three conditions.** The paired differences between every two methods are in
+`results/comparison/method_differences.csv`.
+
+- **Different starting positions: a large change.** Q-Learning falls from tied first to last, and REINFORCE moves
+  up to second. Both gaps are clear: REINFORCE is ahead of Q-Learning by 47.1 points (95% CI [4.3, 90.0]), and
+  Value Iteration is ahead of both.
+- **Modified movement dynamics: a small change.** Q-Learning drops from tied first to second. Value Iteration
+  minus Q-Learning is +0.32 (95% CI [−0.21, +0.86]), so the sampled episodes alone cannot separate the two. The
+  exact values (Section 5.5) can: Value Iteration is ahead for every seed, by 0.17–0.86.
+- **Modified reward schedule: no change.**
 
 The reward change lowers every method by exactly 2.50, which is half a core's reward. Every episode collects
 exactly one core, so the frozen policies behave exactly as before. A reward change cannot change a frozen
@@ -413,19 +429,19 @@ policy's behaviour: it only re-scores it.
 | --- | --- | --- | --- |
 | Training budget | 13 sweeps | 10,000 episodes | 10,000 episodes |
 | Training time per seed | 0.009 ± 0.001 s | 2.50 ± 0.05 s | 2.87 ± 0.10 s |
-| Converged by | sweep 13 (residual 0); greedy return 14.0 from sweep 8 | episodes 2,700–3,000 | episodes 5,400–7,800 |
-| Final training return (last 50 episodes) | 14.00 | 12.44 ± 0.67 | 11.28 ± 0.72 |
+| Reaches a training return of 10 | optimal (14.0) from sweep 8–9; residual 0 at sweep 13 | episodes 2,700–3,000 | episodes 5,400–7,800 |
+| Final training return | 14.00 (greedy policy's expected return) | 12.44 ± 0.67 (last 50 episodes) | 11.28 ± 0.72 (last 50 episodes) |
 
 **Training time.** The times above come from `python -m experiments.compare --time-training`. It retrains every
 method on one machine, in memory and without progress logging (`results/comparison/training_time.csv`).
 
-- With progress logging, the trainers took about 2 s (Q-Learning) and 3.5 s (REINFORCE) per seed on another
-  Linux machine.
+- The committed Q-Learning logs record about 2.0 s per seed, with progress logging.
 - The committed REINFORCE logs record 31.9 ± 2.8 s on the computer where those policies were trained. That figure
   includes three CSV writes per episode, so it is not comparable with the others.
 
-**"Converged by".** For the two learners, this is the first block of 50 episodes whose mean training return
-reaches 10. The blocks do not overlap, which is how Q-Learning logs its progress. One Value Iteration sweep
+**"Reaches a training return of 10".** For the two learners, this is the first block of 50 episodes whose mean
+training return reaches 10. It marks when a learner first plays well, not when it stops improving: REINFORCE is
+still improving at 10,000 episodes. The blocks do not overlap, which is how Q-Learning logs its progress. One Value Iteration sweep
 covers every state, so sweeps and sampled episodes are not comparable units.
 
 ![Training curves](../results/comparison/convergence.png)
@@ -434,7 +450,9 @@ covers every state, so sweeps and sampled episodes are not comparable units.
 
 What each curve shows:
 
-- **Value Iteration** reaches the optimal expected return of 14.0 at sweep 8 (8 or 9, depending on the seed).
+- **Value Iteration**'s greedy policy settles at the optimal expected return of 14.0 from sweep 8 (sweep 9 for
+  seed 1). Seeds 1–4 touch 14.0 briefly at sweep 4 and fall back to 11 in sweeps 5–7, while the values are still
+  incomplete; the seed only changes how ties are broken.
   Its residual reaches exactly 0 at sweep 13, because moves are deterministic: after k sweeps, the values are
   exact for every route of k moves or fewer.
 - **Q-Learning** levels off at 12.4. The gap to 14.0 is the cost of the remaining ε = 0.05 exploration, not of a
@@ -462,9 +480,10 @@ The exact values agree with the sampled means to within a few points, and they g
 condition.
 
 The largest gap is under modified dynamics, where all three sampled means are 0.8–3.0 points below the exact
-values. The reason is the paired design: every method, and every seed, shares the same slip random numbers. Their
-sampling errors are therefore correlated, and the across-seed CI in Section 5.3 does not include that shared
-noise. The exact values confirm that it changes no conclusion.
+values. This is sampling noise, not bias. Within a training seed, the three methods replay the same 100 episodes
+with the same slip random numbers, so their sampling errors are correlated: an unlucky run of slips lowers all
+three together. Each training seed has its own list of episodes, so the across-seed CI in Section 5.3 does include
+this noise. The exact values confirm that it changes no conclusion.
 
 ### 5.6 Failure cases
 
@@ -502,8 +521,8 @@ original starts never lead into. Resetting the environment with each logged epis
 **Case 2: Q-Learning oscillates between two cells.**
 
 - Episode: different starts, seed 0, episode 16, starting at (1,4).
-- The only updated action at (1,4) is Up (Q = `[0.76, −1.06, 0, 0]`), so the agent steps up and collects the
-  core at (0,4) (+4).
+- At (1,4), Up is the only action with a positive value (Q = `[0.76, −1.06, 0, 0]`; Left and Right were never
+  tried), so the agent steps up and collects the core at (0,4) (+4).
 - With that core gone, the greedy action at (0,4) is Down, and back at (1,4) it is Up again. The agent repeats
   `U D U D …` until the step limit: return **−95**.
 
@@ -520,8 +539,8 @@ original starts never lead into. Resetting the environment with each logged epis
 
 - Episode: modified dynamics, seed 0, episode 87, starting at (0,0).
 - 31 of the 100 moves slipped. By step 42 the agent had drifted off its corridor and collected all three cores.
-- It spent the remaining 58 steps in the top-right pocket with no cores left, where its largest action
-  probability is only 0.26–0.28. It timed out at **−300**.
+- It spent 51 of the remaining 58 steps in the top-right pocket with no cores left (the other 7 at (2,5), just
+  below it), where its largest action probability is only 0.26–0.28. It timed out at **−300**.
 - Value Iteration and Q-Learning never failed under slips. Their exact failure probabilities are below 10⁻¹¹ and
   below 3 × 10⁻⁵, against 0.2–0.4% for REINFORCE.
 
@@ -530,7 +549,8 @@ original starts never lead into. Resetting the environment with each logged epis
 - **Discount factor (Value Iteration, measured).** `results/value_iteration/gamma_sensitivity.csv` shows:
   - γ = 0 fails completely: return −95 and 0% success. The planner sees only the next reward, so it never heads
     for the distant exit.
-  - Every γ from 0.1 to 0.99 gives the same optimal policy.
+  - Each of the other five values tested (0.1, 0.5, 0.9, 0.95 and 0.99) gives the same result on 100 sampled
+    episodes: return 14.15 and 100% success.
   - All methods use γ = 0.99, so this choice favours none of them.
 - **Value Iteration's θ.** θ only decides when planning stops. The residual reaches exactly 0 at sweep 13, so
   every θ gives the same policy.
@@ -574,10 +594,11 @@ original rewards; Table 14 re-scores the same routes under the reward-schedule t
   Value Iteration and Q-Learning collide about 1.8 times per episode and REINFORCE about 2.9 times. At −5 each,
   collisions account for about 9 of Value Iteration's 15.4-point drop there. These counts are implied by each
   episode's return, length and cores collected.
-- **All-negative step rewards with zero initial Q-values** work like optimistic initial values during training:
-  an untried action (still 0) looks better than any tried one. That helps exploration along the visited route, but
-  rows that are never visited stay at 0 and export as "up", which causes Q-Learning's wall-hugging failures
-  (Cases 1–2).
+- **All-negative step rewards with zero initial Q-values.** Early in training, before the exit reward has spread
+  back, every tried action's value drops below 0, so an untried action (still 0) looks best. That briefly acts
+  like optimistic initialisation and helps exploration along the visited route. It is not optimistic in the usual
+  sense: the optimal discounted values at the three starts are 11.4–13.6, well above 0. Rows that are never
+  visited stay at 0 and export as "up", which causes Q-Learning's wall-hugging failures (Cases 1–2).
 - **An earlier +50 core bonus** in the first REINFORCE version changed which route was best. It was removed so
   that all three methods solve the same problem (Section 6.2).
 
@@ -632,9 +653,10 @@ because the policies are frozen. Each return falls by exactly 2.5, the
 reduction in the reward for the one core collected.
 
 **Ranking.** Value Iteration ranks first or tied first in every condition.
-Q-Learning matches it on the original and reward conditions and is close under
-slippery movement, but ranks last with different starts. That is the only
-condition where the ranking changes: REINFORCE moves up to second.
+Q-Learning matches it on the original and reward conditions. Under modified
+movement dynamics it drops to a close second: 0.32 points behind, within the
+sampling noise, but behind for every seed in the exact values. With different
+starts it ranks last and REINFORCE moves up to second, the largest ranking change.
 
 **Trade-off.** Value Iteration is the cheapest and strongest here, but it needs
 the full transition model. Q-Learning and REINFORCE need only sampled
@@ -675,8 +697,9 @@ Further limitations:
 
 - **Seeds.** Five training seeds give wide intervals in the noisiest case. Q-Learning with different starts has
   the interval [−151, −57].
-- **Shared evaluation noise.** Evaluation episodes are shared across methods and seeds. This makes comparisons
-  fair, but the across-seed CI leaves out the shared noise, which Section 5.5 removes.
+- **Evaluation noise.** Within a training seed, all methods and conditions replay the same 100 episodes, so the
+  comparisons are paired. Their sampling errors are therefore correlated, and 100 episodes per seed leave some
+  noise in the means. Section 5.5 removes it with exact values.
 - **Stochastic evaluation.** REINFORCE is evaluated with its stochastic policy, as exported.
 - **Reward change.** This condition can only re-score a frozen policy. It does not test adaptation.
 - **Hyperparameters.** Only γ was swept.
@@ -719,9 +742,12 @@ planner covers every state, but only because it is given the model.
 | Member | GitHub | Responsibility | Evidence |
 | --- | --- | --- | --- |
 | Mostafa Waleed | kassabbb1 | Environment, transition model, Pygame interface, robustness variants, evaluator (issues #1, #3, #4, #5, #9) | PR #12: `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, environment, evaluation and GUI tests; reviewed PR #15; merged PR #18 |
-| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. PR #18: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4 and 5.3–5.8, and parts of 6 and 7 |
-| Fatemah Fathy | fatemahfathy | Repository setup (#2), Q-Learning (#7), README and report (#11); merged PRs #12, #13, #15, #16, #17 | PR #15: `agents/q_learning.py`, `tests/test_q_learning.py`. PR #17: Q-Learning policies, evaluation run, report Sections 1–5.2 and 6.1. Also `README.md` |
+| Wessam Elhaddad | WessamElhaddad | Value Iteration (#6); cross-method comparison (#10) | PR #13: `agents/value_iteration.py`, its tests, `docs/value_iteration.md`. PR #18: `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, report Sections 2.1–2.3, 3.4, 4, 5.3–5.8, 6.2, 6.4–6.6 and 7, and additions to 3.1, 5.1, 6.3 and 8 |
+| Fatemah Fathy | fatemahfathy | Repository setup (#2), Q-Learning (#7), README and report (#11); merged PRs #12, #13, #15, #16, #17 | PR #15: `agents/q_learning.py`, `tests/test_q_learning.py`. PR #17: Q-Learning policies, evaluation run, the first draft of the report and the PR #17 version of Sections 1–5.2, 6.1, 6.3 (first paragraph) and 8. Also `README.md` |
 | Nourhan Mostafa | NorhannMostafaa1 | REINFORCE (#8) and its training-progress chart | PRs #14 and #16: `agents/reinforce/train.py`, `tests/test_reinforce.py`, REINFORCE policies and logs |
+
+Where a section is listed for both Fatemah and Wessam, Fatemah wrote the first version and Wessam rewrote or
+extended it in PR #18.
 
 The team has four members; the brief asks for five, and the instructor knows the team is four. The comparison
 (#10) was assigned to all four members. The commit-level log, with evidence, is in
@@ -729,9 +755,10 @@ The team has four members; the brief asks for five, and the instructor knows the
 
 ## 8. Reproducibility and artifacts
 
-- Python 3.13; NumPy 2.5.3, pygame-ce 2.5.8, Matplotlib 3.11.2
+- Requirements (`requirements.txt`): NumPy, pygame-ce, Matplotlib and Pillow. A fresh install with Python 3.13,
+  NumPy 2.5.5, pygame-ce 2.5.8, Matplotlib 3.11.2 and Pillow 13.0.0 passes every test.
 - Training seeds 0–4; evaluation seed 123789; 100 episodes per seed and condition
-- Hyperparameters: section 3 and `value_iteration.md`
+- Hyperparameters: Section 4.2 (Table 5) and `docs/value_iteration.md`
 
 ```bash
 python -m agents.value_iteration
@@ -742,13 +769,14 @@ python -m experiments.compare --time-training
 python -m unittest discover -s tests
 ```
 
-Run these on a clean copy of the logs, because Q-Learning appends to existing
-log files. Retraining REINFORCE on another machine can give slightly different
-policies than the committed ones.
+Each trainer starts fresh training logs and overwrites its committed policies.
+Retraining REINFORCE on another machine can give slightly different policies
+than the committed ones, which are the ones evaluated.
 
 Policies are in `policies/`, training logs in `training_logs/`, and evaluation
 outputs in `results/robustness/`. The comparison tables and figures are in `results/comparison/`. They were
-produced with Python 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2 and pygame 2.6.1.
+produced with Python 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2 and pygame 2.6.1. Only the interface uses
+pygame, so pygame and pygame-ce give the same results.
 
 A short recording of the app, `docs/demo.gif`, shows the three frozen policies on the original game and on a
 held-out start in the top-right pocket. The live demonstration is `python main.py`.
@@ -758,7 +786,7 @@ Reproducibility check (`results/comparison/training_time.csv`):
 - **Value Iteration and Q-Learning.** Retraining reproduces all ten committed policies exactly.
 - **REINFORCE.** Retraining gives a maximum probability difference of 0.03–0.10 from the committed policies, and
   221–224 of 224 greedy actions agree. The committed policies are the ones evaluated. The retrained runs match the
-  committed training logs return for return for the first 4,659–6,662 episodes (depending on the seed) and only
-  then drift apart. That points to floating-point differences between the two machines, where a tiny difference
+  committed training logs return for return until they first differ, at episode 4,659–6,662 depending on the
+  seed, and only then drift apart. That points to floating-point differences between the two machines, where a tiny difference
   in one probability eventually changes a sampled action, not to a difference in the code.
-- **Tests.** The suite has 38 tests, and all pass.
+- **Tests.** The suite has 39 tests, and all pass.

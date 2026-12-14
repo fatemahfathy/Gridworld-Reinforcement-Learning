@@ -1,8 +1,9 @@
 # Contribution log
 
-This log is the evidence for Section 7 of the report. Every entry can be checked in the repository's git history
-(`git log --author=<name>`) or on GitHub (issues and pull requests). Each member should read their own section
-and correct anything that is wrong or missing.
+This log is the evidence for Section 7 of the report. Every entry can be checked on GitHub (issues and pull
+requests) or in the repository's history with `git show <commit>`. The git author name does not always match the
+member: Wessam's commits are authored "Claude" and commit `87536d5` is authored "unknown". The notes under each
+member explain this, and the pull request that carries each commit shows who opened it.
 
 The team has four members. The brief asks for five; the instructor knows the team is four.
 
@@ -70,15 +71,19 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `9ed2fd6` | 2026-12-13 | Add a recorded demo of the three agents playing |
 | `c4e020f` | 2026-12-13 | Add the team presentation |
 | `eda8318` | 2026-12-13 | Remove the discussion guide from the repository |
-| (this commit) | 2026-12-14 | Record the PR #18 merge and the team-size answer |
+| `d389c41` | 2026-12-13 | Record the presentation commit in the contribution log |
+| `59751c6` | 2026-12-14 | Record the PR #18 merge and the team-size answer |
 
 Report sections from this work:
 
 - 2.1–2.3: map, MDP details and assumptions, test conditions
 - 3.1 equations, 3.4, and section 4
 - 5.1 additions, 5.3–5.8
-- 6.2 and 6.4–6.6, the extra limitations, section 7
+- 6.2 and 6.4–6.6, the extra limitations in 6.3, section 7
 - additions to section 8
+
+Where a section is listed for both Fatemah and Wessam, Fatemah wrote the first version and Wessam rewrote or
+extended it in PR #18.
 
 Comments added to teammates' files, with no change to behaviour (brief item 2.4 asks for comments on the
 environment, the algorithm updates and the training and evaluation process). The owners should check them:
@@ -87,6 +92,17 @@ environment, the algorithm updates and the training and evaluation process). The
 - `evaluate.py` (Mostafa Waleed)
 - `agents/q_learning.py` (Fatemah Fathy)
 - `agents/reinforce/train.py` (Nourhan Mostafa)
+
+Small fixes to teammates' files after the final audit, in the pull request that follows #18. They change no
+result. The owners should check them:
+
+- `agents/q_learning.py` (Fatemah Fathy): each run now starts a fresh training log. Before, a re-run appended to
+  the old log, which doubled it and broke `python -m experiments.compare`. The saved training summary now stores
+  a relative policy path, like the committed files.
+- `agents/reinforce/train.py` (Nourhan Mostafa): `train()` no longer writes the policy file; `main()` saves it.
+  A call from code can therefore no longer overwrite a committed policy.
+- `evaluate.py` (Mostafa Waleed): the default output folder is now found from the script's location, so the
+  comparison script finds it from any working directory.
 
 ### Fatemah Fathy (fatemahfathy): setup, Q-Learning, README, report
 
@@ -104,6 +120,9 @@ environment, the algorithm updates and the training and evaluation process). The
 | `0cbd78e` | 2026-12-13 | Add setup method to QLearningTests |
 | `930b898` | 2026-12-13 | Delete APPLYING.md |
 | `87536d5` | 2026-12-13 | Add Q-Learning outputs, evaluation results and report (PR #17) |
+
+The git author on `87536d5` is "unknown", a placeholder name in that computer's git settings. The commit came in
+through Fatemah's PR #17.
 
 Report sections: the first draft and the PR #17 version of sections 1–5.2, 6.1, 6.3 (first paragraph) and 8.
 
@@ -125,4 +144,3 @@ analysis are Wessam's. Each method owner supplied the five frozen policies that 
 - **Wessam.** The Value Iteration code, its tests and documentation, the comparison script and the added report
   sections were written with the AI coding assistant Claude Code, under Wessam's direction and review. This is why
   those commits are authored "Claude".
-- **Other members.** Add a line here if you used AI tools, so the log is complete.

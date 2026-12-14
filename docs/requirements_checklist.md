@@ -13,7 +13,7 @@ code: rehearsing the presentation, listed under **Open items** at the end.
 | 1.3a Obstacles | Met | 8 fixed walls plus the border (Report Table 1, `configs/original.json`) |
 | 1.3b Collectibles with positive reward | Met | 3 energy cores, +5 each, collected once (Report 2.2) |
 | 1.3c A goal with a high reward | Met | Exit at (5,5), +20, ends the episode |
-| 1.4 Map or diagram, plus pseudocode or a flowchart | Met | Map: Report Table 1. Step-logic flowchart: Report Figure 1. Pseudocode: Report Figure 2 and `docs/design.md` |
+| 1.4 Map or diagram, plus pseudocode or a flowchart | Met | Map: Report Table 1. Step-logic flowchart: Report Figure 1. Pseudocode: Report Figure 2. More flowcharts: `docs/design.md` |
 
 ## 2. Implement the environment and agents (3 points)
 
@@ -38,7 +38,7 @@ code: rehearsing the presentation, listed under **Open items** at the end.
 | 3.2 Success rate | Met | Report Table 7 |
 | 3.2 Training convergence | Met | Report Figure 4 and 5.4 |
 | 3.2 Training time or another efficiency measure | Met | Report Table 11 (all re-timed on one machine) |
-| 3.3 Stated number of runs and episodes, with variability | Met | 5 training seeds × 100 episodes per condition; mean ± SD (Tables 6–8) and 95% intervals (Table 9) |
+| 3.3 Stated number of runs and episodes, with variability | Met | 5 training seeds × 100 episodes per condition; mean ± SD (Tables 6 and 7) and 95% intervals (Table 9 and the note under Table 7) |
 | 3.4 Tables and plots; which method is best, supported by results | Met | Tables 6–13, Figures 3–4; Report 6.1 and 6.5 |
 | 3.5 Limitations and challenges | Met | Report 6.2 and 6.3 |
 | 3.5 Effect of reward design, state representation and hyperparameters | Met | Report 5.7 (hyperparameters) and 5.8 (reward design and state representation, Table 14) |
@@ -75,9 +75,9 @@ code: rehearsing the presentation, listed under **Open items** at the end.
 | b. One factor at a time; compatible interfaces; not used for training or tuning | Met | Each variant file changes one setting of `original.json`; same 224 states and 4 actions; Report 5.1 |
 | c. Frozen policies, no retraining, fine-tuning or re-planning | Met | `evaluate.py` only loads the saved policies; Value Iteration plans on `original` only |
 | c. At least 100 episodes per seed per condition; same episode limit and success rule | Met | 100 episodes × 5 seeds × 4 conditions × 3 methods = 6,000 episodes; 100-step cap and "reach the exit" everywhere (`results/robustness/protocol.json`) |
-| d. Mean return and success rate with SD or 95% CI, per method and condition | Met | Report Tables 6, 7 and 9; Figure 3 |
+| d. Mean return and success rate with SD or 95% CI, per method and condition | Met | Report Tables 6 and 7 (mean ± SD), Table 9 and the note under Table 7 (95% CIs); Figure 3 |
 | d. Change from the original baseline | Met | Report Table 9 (paired change with 95% CI) |
-| e. Most robust method; whether the ranking changes | Met | Report 5.3 (Table 10) and 6.1: Value Iteration is most robust; the ranking changes only with different starts |
+| e. Most robust method; whether the ranking changes | Met | Report 5.3 (Table 10) and 6.1: Value Iteration is most robust. The ranking changes a lot with different starts and slightly under modified dynamics (paired differences in `results/comparison/method_differences.csv`) |
 | e. At least two concrete failure cases | Met | Report 5.6: four cases with their causes; all failures in `results/robustness/failures.jsonl` |
 | e. Runnable code, configurations, seeds and data | Met | `evaluate.py`, `experiments/compare.py`, `configs/`, `results/robustness/protocol.json`, `results/robustness/episodes.csv` |
 
@@ -99,7 +99,7 @@ code: rehearsing the presentation, listed under **Open items** at the end.
 
 ## How this was checked
 
-- All 38 unit tests pass: `python -m unittest discover -s tests`.
+- All 39 unit tests pass: `python -m unittest discover -s tests`.
 - Retraining reproduces the committed Value Iteration and Q-Learning policies exactly
   (`python -m experiments.compare --time-training`).
 - Every number in the report comes from the committed files in `results/`.

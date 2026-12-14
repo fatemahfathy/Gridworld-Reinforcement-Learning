@@ -1,0 +1,13 @@
+condition,method,minus,return_difference,ci95_low,ci95_high,interval_excludes_zero
+original,value_iteration,q_learning,0.0,0.0,0.0,False
+original,value_iteration,reinforce,3.2600000000000007,1.458977067908353,5.061022932091649,True
+original,q_learning,reinforce,3.2600000000000007,1.458977067908353,5.061022932091649,True
+starting_states,value_iteration,q_learning,120.99,73.4705401664977,168.5094598335023,True
+starting_states,value_iteration,reinforce,73.872,66.85856139633175,80.88543860366825,True
+starting_states,q_learning,reinforce,-47.117999999999995,-89.9613044243684,-4.274695575631604,True
+transition_change,value_iteration,q_learning,0.322,-0.21358817707638017,0.8575881770763802,False
+transition_change,value_iteration,reinforce,11.604,8.392939470353136,14.815060529646862,True
+transition_change,q_learning,reinforce,11.282,7.741120864363769,14.822879135636231,True
+reward_change,value_iteration,q_learning,0.0,0.0,0.0,False
+reward_change,value_iteration,reinforce,3.2600000000000002,1.458977067908353,5.061022932091648,True
+reward_change,q_learning,reinforce,3.2600000000000002,1.458977067908353,5.061022932091648,True
