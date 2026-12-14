@@ -12,7 +12,7 @@ The team has four members. The brief asks for five; the instructor knows the tea
 | Member | GitHub | Issues owned | Pull requests | Main files |
 | --- | --- | --- | --- | --- |
 | Mostafa Waleed | kassabbb1 | #1, #3, #4, #5, #9; shares #10 | #12 (merged); approved #15; merged #18 | `gridworld/`, `configs/`, `evaluate.py`, `main.py`, `examples/check_integration.py`, `GRIDWORLD.md`, `docs/design.md`, `docs/integration.md`, `docs/test-report.md`, `tests/test_gridworld.py`, `tests/test_evaluation.py`, `tests/test_app.py` |
-| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 and #18 (merged) | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
+| Wessam Elhaddad | WessamElhaddad | #6; shares #10 | #13 and #18 (merged); #19 (open) | `agents/value_iteration.py`, `tests/test_value_iteration.py`, `docs/value_iteration.md`, `results/value_iteration/`, `experiments/compare.py`, `tests/test_compare.py`, `results/comparison/`, this log, the report sections listed below |
 | Fatemah Fathy | fatemahfathy | #2, #7, #11; shares #10 | #15 and #17 (merged); merged #12, #13, #15, #16, #17 | Repository setup, `requirements.txt`, package `__init__.py` files, `agents/q_learning.py`, `tests/test_q_learning.py`, `README.md`, `docs/report.md`, Q-Learning policies and logs, `results/robustness/` |
 | Nourhan Mostafa | NorhannMostafaa1 | #8; shares #10 | #14 and #16 (merged) | `agents/reinforce/`, `tests/test_reinforce.py`, REINFORCE policies and logs, the REINFORCE training chart in `gridworld/renderer.py` |
 
@@ -27,6 +27,7 @@ The team has four members. The brief asks for five; the instructor knows the tea
 | #16 | Fix REINFORCE training fairness and progress chart | NorhannMostafaa1 | fatemahfathy | 2026-12-13 |
 | #17 | Add Q-Learning outputs, evaluation results and report | fatemahfathy | fatemahfathy | 2026-12-13 |
 | #18 | Complete the agent comparison and the report | WessamElhaddad | kassabbb1 | 2026-12-14 |
+| #19 | Fix every issue from the final audit against the brief | WessamElhaddad | (open) | — |
 
 ## Commits by member
 
@@ -73,6 +74,9 @@ branches, `wessam/value-iteration` and `wessam/comparison-and-report`.
 | `eda8318` | 2026-12-13 | Remove the discussion guide from the repository |
 | `d389c41` | 2026-12-13 | Record the presentation commit in the contribution log |
 | `59751c6` | 2026-12-14 | Record the PR #18 merge and the team-size answer |
+| `13e2850` | 2026-12-14 | Fix every issue found in the final audit against the brief (PR #19) |
+
+The last commit, which adds this row, is not listed: a commit cannot record its own hash.
 
 Report sections from this work:
 
@@ -93,7 +97,7 @@ environment, the algorithm updates and the training and evaluation process). The
 - `agents/q_learning.py` (Fatemah Fathy)
 - `agents/reinforce/train.py` (Nourhan Mostafa)
 
-Small fixes to teammates' files after the final audit, in the pull request that follows #18. They change no
+Small fixes to teammates' files after the final audit, in PR #19. They change no
 result. The owners should check them:
 
 - `agents/q_learning.py` (Fatemah Fathy): each run now starts a fresh training log. Before, a re-run appended to
